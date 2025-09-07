@@ -25,7 +25,7 @@
 
 ## 👾 About Me
 
-- 🎓 Computer Science student at **Paderborn University**
+- 🎓 Computer Science student @ **UPB**
 - 💻 Working Student @ **dSpace**
 - 🔐 Specializing in **Web Development** & **Data Security**
 - 🌄 Favorite projects:
