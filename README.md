@@ -1,6 +1,6 @@
 <!-- Animated ASCII welcome (retro style) -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F7C873&center=true&vCenter=true&width=435&lines=Welcome+to+Szark's+Retro+Hub!;Web+Dev+%7C+Data+Security+%7C+MacOS+Apps;Photography+Portfolio+%7C+Oldschool+Vibes" alt="Welcome Typewriter Animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F7C873&center=true&vCenter=true&width=435&lines=Welcome+to+Szark's+Retro+Hub!;Web+Dev+%7C+Data+Security+%7C+MacOS+Apps;Photography+Portfolio+%7C+Retro+Vibes" alt="Welcome Typewriter Animation" />
 </p>
 
 <!-- Profile badges -->
@@ -28,15 +28,12 @@
 - 🎓 Computer Science student @ **UPB**
 - 💻 Working Student @ **dSpace**
 - 🔐 Specializing in **Web Development** & **Data Security**
-- 🌄 Favorite projects:
-  - [Photography Portfolio Website](https://www.szark.org/) ([repo](https://github.com/Sharkofwitch/portfolio))
-  - [Retro Notebook MacOS App](https://github.com/Sharkofwitch/retro-notebook)
 - 🕹️ Retro enthusiast, but always serious about building cool stuff
-- ✨ Sometimes just vibe coding for fun
+- ✨ Sometimes just coding for the vibe
 
 ## ⚡ Skills
 
-`Web Dev` | `Data Security` | `React` | `TypeScript` | `Node.js` | `MacOS Apps` | `Retro Design`
+`Web Dev` | `Data Security` | `React` | `TypeScript` | `Node.js` | `MacOS Apps` | `Retro Design` | `Python`
 
 ---
 
@@ -51,7 +48,7 @@
 
 ## ✉️ Connect with Me
 
-- Portfolio: [szark.org](https://www.szark.org/)
+- Mail: [jakob@szark.org](mailto:jakob@szark.org?subject=Github%20Request)
 - LinkedIn: [szark](https://www.linkedin.com/in/szark/)
 
 ---
