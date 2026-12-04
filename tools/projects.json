@@ -1,0 +1,46 @@
+[
+  {
+    "key": "portfolio",
+    "title": "portfolio",
+    "sub": "~/szark.org",
+    "desc": ["Photography showcase with a retro soul -", "my work, framed in phosphor."],
+    "tags": ["web", "photography"],
+    "status": "LIVE",
+    "accent": "#f7c873",
+    "icon": "camera",
+    "url_label": "szark.org"
+  },
+  {
+    "key": "retro-notebook",
+    "title": "retro-notebook",
+    "sub": "~/macos/notes",
+    "desc": ["A macOS notes app with a nostalgic twist."],
+    "tags": ["macOS", "notes"],
+    "status": "OPEN SOURCE",
+    "accent": "#7dcfff",
+    "icon": "notebook",
+    "url_label": "github.com/Sharkofwitch/retro-notebook"
+  },
+  {
+    "key": "zet-tel",
+    "title": "zet-tel",
+    "sub": "~/zettel",
+    "desc": ["Zettel - German for \"slip of paper\".", "Details in the repo."],
+    "tags": [],
+    "status": "OPEN SOURCE",
+    "accent": "#9ece6a",
+    "icon": "note",
+    "url_label": "github.com/Sharkofwitch/zet-tel"
+  },
+  {
+    "key": "yinyang",
+    "title": "yinyang",
+    "sub": "~/private",
+    "desc": ["Private repository.", "Details to follow."],
+    "tags": [],
+    "status": "PRIVATE",
+    "accent": "#bb9af7",
+    "icon": "yinyang",
+    "url_label": "[ access locked ]"
+  }
+]

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="204" viewBox="0 0 440 204" role="img" aria-label="yinyang: Private repository. Details to follow." font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">
+<style>@keyframes b{50%{opacity:.25}}.dot{animation:b 1.6s steps(1) infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+  <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) scale(300 220)"><stop stop-color="#bb9af7" stop-opacity=".16"/><stop offset="1" stop-color="#bb9af7" stop-opacity="0"/></radialGradient>
+  <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".04"/></pattern>
+</defs>
+<rect x=".5" y=".5" width="439" height="203" rx="12" fill="#0b0e14" stroke="#262d3b"/>
+<rect x=".5" y=".5" width="439" height="203" rx="12" fill="url(#g)"/>
+<rect x="24" y="28" width="72" height="72" rx="10" fill="#12161f" stroke="#262d3b"/>
+<circle cx="60" cy="64" r="26" fill="none" stroke="#bb9af7" stroke-width="2.5"/><path d="M60,38 A26,26 0 0 1 60,90 A13,13 0 0 0 60,64 A13,13 0 0 1 60,38 Z" fill="#bb9af7"/><circle cx="60" cy="51" r="4.33333" fill="#12161f"/><circle cx="60" cy="77" r="4.33333" fill="#bb9af7"/>
+<text x="112" y="58" fill="#e6edf3" font-size="22" font-weight="700">yinyang</text>
+<text x="112" y="80" fill="#7a869e" font-size="12">~/private</text>
+<circle class="dot" cx="346.8" cy="45" r="3.5" fill="#bb9af7"/>
+<text x="412" y="49" fill="#bb9af7" font-size="11" letter-spacing="1" text-anchor="end">PRIVATE</text>
+<line x1="28" y1="110" x2="412" y2="110" stroke="#262d3b" stroke-dasharray="2 4"/>
+<text x="28" y="128" fill="#b4bfd3" font-size="14">Private repository.</text><text x="28" y="149" fill="#b4bfd3" font-size="14">Details to follow.</text>
+
+<text x="412" y="180" fill="#7a869e" font-size="11" text-anchor="end">[ access locked ]</text>
+<rect x="1" y="1" width="438" height="202" rx="11" fill="url(#s)" pointer-events="none"/>
+</svg>
