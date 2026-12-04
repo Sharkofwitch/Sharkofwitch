@@ -161,7 +161,7 @@ def build_hero():
         )
 
     typed(1, 238, "ls ~/projects", 0.5, 0.8, 0.085)
-    out(1, 264, "portfolio/  retro-notebook/  zet-tel/  yinyang/ (private)", CYAN, 2.4)
+    out(1, 264, "portfolio/  retro-notebook/  zettel/  yinyang/", CYAN, 2.4)
     typed(2, 300, "echo $VIBE", 3.5, 3.8, 0.085)
     out(2, 326, "retro, but sharp.", AMBER, 5.2)
 
@@ -189,7 +189,7 @@ def build_hero():
         ("student", "Computer Science @ UPB"),
         ("work", "Working Student @ dSpace"),
         ("focus", "Web Dev + Data Security"),
-        ("builds", "macOS apps, photography"),
+        ("builds", "macOS/iOS apps, web tools"),
     ]
     info_svg = ""
     for i, (k_, v) in enumerate(info):

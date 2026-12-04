@@ -19,10 +19,11 @@
 
 ## `> whoami`
 
-Computer Science student at **UPB** and working student at **dSpace**. I build for the web, care about **data security**, and make small macOS apps with character. Retro interfaces are my weak spot; I'm still serious about shipping things that work. Sometimes I just code for the vibe.
+Computer Science student at **UPB** and working student at **dSPACE**. I build for the web, care about **data security**, and make small macOS apps with character. Retro interfaces are my weak spot; I'm still serious about shipping things that work. Sometimes I just code for the vibe.
 
 - 🔐 **Web development & data security**: things that work _and_ hold up
-- 🍎 **macOS apps**: small tools with a nostalgic twist
+- 🍎 **Apps**: [Retro Notebook](https://github.com/Sharkofwitch/retro-notebook) for macOS, [Yinyang](https://yingyang.jsz1.me), a Chinese learning app for iPhone
+- ✍️ **Web tools**: [zettel](https://zettel.jsz1.me), a Markdown editor in the browser
 - 📷 **Photography**: see the [portfolio](https://www.szark.org/)
 
 <br />
@@ -32,12 +33,12 @@ Computer Science student at **UPB** and working student at **dSpace**. I build f
 <p align="center">
   <a href="https://www.szark.org/"><img src="./assets/card-portfolio.svg" alt="portfolio: photography showcase with a retro soul" width="49%" /></a>
   <a href="https://github.com/Sharkofwitch/retro-notebook"><img src="./assets/card-retro-notebook.svg" alt="retro-notebook: a macOS notes app with a nostalgic twist" width="49%" /></a>
-  <a href="https://github.com/Sharkofwitch/zet-tel"><img src="./assets/card-zet-tel.svg" alt="zet-tel: Zettel project" width="49%" /></a>
-  <a href="https://github.com/Sharkofwitch"><img src="./assets/card-yinyang.svg" alt="yinyang: private repository" width="49%" /></a>
+  <a href="https://zettel.jsz1.me"><img src="./assets/card-zet-tel.svg" alt="zettel: Markdown editor in your browser" width="49%" /></a>
+  <a href="https://yingyang.jsz1.me"><img src="./assets/card-yinyang.svg" alt="yinyang: Chinese learning app for iPhone, testable in the browser" width="49%" /></a>
 </p>
 
 <p align="center">
-  <sub>Cards are clickable. Source: <a href="https://github.com/Sharkofwitch/portfolio">portfolio</a> · <a href="https://github.com/Sharkofwitch/retro-notebook">retro-notebook</a> · <a href="https://github.com/Sharkofwitch/zet-tel">zet-tel</a> · yinyang is private.</sub>
+  <sub>Cards are clickable. Source: <a href="https://github.com/Sharkofwitch/portfolio">portfolio</a> · <a href="https://github.com/Sharkofwitch/retro-notebook">retro-notebook</a> · <a href="https://github.com/Sharkofwitch/zet-tel">zettel</a> · yinyang's source is private.</sub>
 </p>
 
 <br />
@@ -48,7 +49,7 @@ Computer Science student at **UPB** and working student at **dSpace**. I build f
   <img src="https://skillicons.dev/icons?i=react,ts,nodejs,python,apple,git&theme=dark" alt="React, TypeScript, Node.js, Python, macOS, Git" />
 </p>
 
-`Web Dev` · `Data Security` · `macOS Apps` · `Retro Design`
+`Web Dev` · `Data Security` · `macOS & iOS Apps` · `Retro Design`
 
 <br />
 

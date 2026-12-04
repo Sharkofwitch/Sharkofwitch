@@ -3,7 +3,7 @@
     "key": "portfolio",
     "title": "portfolio",
     "sub": "~/szark.org",
-    "desc": ["Photography showcase with a retro soul -", "my work, framed in phosphor."],
+    "desc": ["Photography portfolio with a retro", "look and feel."],
     "tags": ["web", "photography"],
     "status": "LIVE",
     "accent": "#f7c873",
@@ -14,7 +14,7 @@
     "key": "retro-notebook",
     "title": "retro-notebook",
     "sub": "~/macos/notes",
-    "desc": ["A macOS notes app with a nostalgic twist."],
+    "desc": ["A notes app for macOS with a", "nostalgic twist."],
     "tags": ["macOS", "notes"],
     "status": "OPEN SOURCE",
     "accent": "#7dcfff",
@@ -23,24 +23,24 @@
   },
   {
     "key": "zet-tel",
-    "title": "zet-tel",
-    "sub": "~/zettel",
-    "desc": ["Zettel - German for \"slip of paper\".", "Details in the repo."],
-    "tags": [],
-    "status": "OPEN SOURCE",
+    "title": "zettel",
+    "sub": "~/markdown/editor",
+    "desc": ["Markdown editor in your browser.", "Nothing to install - just write."],
+    "tags": ["markdown", "web"],
+    "status": "LIVE",
     "accent": "#9ece6a",
     "icon": "note",
-    "url_label": "github.com/Sharkofwitch/zet-tel"
+    "url_label": "zettel.jsz1.me"
   },
   {
     "key": "yinyang",
     "title": "yinyang",
-    "sub": "~/private",
-    "desc": ["Private repository.", "Details to follow."],
-    "tags": [],
-    "status": "PRIVATE",
+    "sub": "~/ios/chinese",
+    "desc": ["Chinese learning app for iPhone.", "Try it now in the browser."],
+    "tags": ["iOS", "Chinese"],
+    "status": "IN TESTING",
     "accent": "#bb9af7",
     "icon": "yinyang",
-    "url_label": "[ access locked ]"
+    "url_label": "yingyang.jsz1.me"
   }
 ]
