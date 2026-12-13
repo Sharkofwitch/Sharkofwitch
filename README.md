@@ -9,8 +9,9 @@
 
 <p>
   <a href="https://www.szark.org/"><img alt="Portfolio: szark.org" src="https://img.shields.io/badge/portfolio-szark.org-F7C873?style=flat-square&labelColor=0B0E14" /></a>
+  <a href="https://jsz1.me"><img alt="macfolio: jsz1.me" src="https://img.shields.io/badge/macfolio-jsz1.me-BB9AF7?style=flat-square&labelColor=0B0E14" /></a>
   <a href="https://www.linkedin.com/in/szark/"><img alt="LinkedIn: szark" src="https://img.shields.io/badge/linkedin-szark-7DCFFF?style=flat-square&labelColor=0B0E14" /></a>
-  <a href="mailto:jakob@szark.org?subject=Github%20Request"><img alt="Mail: jakob@szark.org" src="https://img.shields.io/badge/mail-jakob%40szark.org-9ECE6A?style=flat-square&labelColor=0B0E14" /></a>
+  <a href="mailto:contact@szark.org?subject=Github%20Request"><img alt="Mail: contact@szark.org" src="https://img.shields.io/badge/mail-contact%40szark.org-9ECE6A?style=flat-square&labelColor=0B0E14" /></a>
 </p>
 
 </div>
@@ -65,9 +66,9 @@ Computer Science student at **UPB** and working student at **dSPACE**. I build f
 
 ## `> contact`
 
-- Mail: [jakob@szark.org](mailto:jakob@szark.org?subject=Github%20Request)
+- Mail: [contact@szark.org](mailto:contact@szark.org?subject=Github%20Request)
 - LinkedIn: [in/szark](https://www.linkedin.com/in/szark/)
-- Web: [szark.org](https://www.szark.org/)
+- Web: [szark.org](https://www.szark.org/) · [jsz1.me](https://jsz1.me)
 
 <br />
 
