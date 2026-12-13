@@ -3,11 +3,7 @@
   edit tools/build_assets.py, then run `python3 tools/build_assets.py`.
 -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img src="./assets/hero-light.svg" alt="Jakob Szarkowicz — Computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE." width="100%" />
-</picture>
+<img src="./assets/hero-dark.svg#gh-dark-mode-only" alt="Jakob Szarkowicz — Computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE." width="100%" /><img src="./assets/hero-light.svg#gh-light-mode-only" alt="Jakob Szarkowicz — Computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE." width="100%" />
 
 <p align="center">
   <sub>
@@ -33,12 +29,12 @@ about shipping things that work. Sometimes I just code for the vibe.
 #### `SELECTED WORK`
 
 <p align="center">
-  <a href="https://www.szark.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-szark-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-szark-light.svg" /><img src="./assets/card-szark-light.svg" alt="szark.org — photography portfolio, photographs paired with poems" width="49%" /></picture></a>
-  <a href="https://jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-macfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-macfolio-light.svg" /><img src="./assets/card-macfolio-light.svg" alt="jsz1.me — macfolio, a macOS desktop in the browser and an iPhone on mobile" width="49%" /></picture></a>
-  <a href="https://github.com/Sharkofwitch/RetroNotebook"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-retro-notebook-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-retro-notebook-light.svg" /><img src="./assets/card-retro-notebook-light.svg" alt="RetroNotebook — a notes app for macOS with a nostalgic twist" width="49%" /></picture></a>
-  <a href="https://zettel.jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-zettel-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-zettel-light.svg" /><img src="./assets/card-zettel-light.svg" alt="zettel — Markdown editor in your browser" width="49%" /></picture></a>
-  <a href="https://yingyang.jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-yinyang-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-yinyang-light.svg" /><img src="./assets/card-yinyang-light.svg" alt="Yīnyáng — Chinese learning app for iPhone, testable in the browser" width="49%" /></picture></a>
-  <a href="mailto:contact@szark.org?subject=Github%20Request"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-contact-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-contact-light.svg" /><img src="./assets/card-contact-light.svg" alt="Contact — contact@szark.org" width="49%" /></picture></a>
+  <a href="https://www.szark.org/"><img src="./assets/card-szark-dark.svg#gh-dark-mode-only" alt="szark.org — photography portfolio, photographs paired with poems" width="49%" /><img src="./assets/card-szark-light.svg#gh-light-mode-only" alt="szark.org — photography portfolio, photographs paired with poems" width="49%" /></a>
+  <a href="https://jsz1.me"><img src="./assets/card-macfolio-dark.svg#gh-dark-mode-only" alt="jsz1.me — macfolio, a macOS desktop in the browser and an iPhone on mobile" width="49%" /><img src="./assets/card-macfolio-light.svg#gh-light-mode-only" alt="jsz1.me — macfolio, a macOS desktop in the browser and an iPhone on mobile" width="49%" /></a>
+  <a href="https://github.com/Sharkofwitch/RetroNotebook"><img src="./assets/card-retro-notebook-dark.svg#gh-dark-mode-only" alt="RetroNotebook — a notes app for macOS with a nostalgic twist" width="49%" /><img src="./assets/card-retro-notebook-light.svg#gh-light-mode-only" alt="RetroNotebook — a notes app for macOS with a nostalgic twist" width="49%" /></a>
+  <a href="https://zettel.jsz1.me"><img src="./assets/card-zettel-dark.svg#gh-dark-mode-only" alt="zettel — Markdown editor in your browser" width="49%" /><img src="./assets/card-zettel-light.svg#gh-light-mode-only" alt="zettel — Markdown editor in your browser" width="49%" /></a>
+  <a href="https://yingyang.jsz1.me"><img src="./assets/card-yinyang-dark.svg#gh-dark-mode-only" alt="Yīnyáng — Chinese learning app for iPhone, testable in the browser" width="49%" /><img src="./assets/card-yinyang-light.svg#gh-light-mode-only" alt="Yīnyáng — Chinese learning app for iPhone, testable in the browser" width="49%" /></a>
+  <a href="mailto:contact@szark.org?subject=Github%20Request"><img src="./assets/card-contact-dark.svg#gh-dark-mode-only" alt="Contact — contact@szark.org" width="49%" /><img src="./assets/card-contact-light.svg#gh-light-mode-only" alt="Contact — contact@szark.org" width="49%" /></a>
 </p>
 
 <p align="center">

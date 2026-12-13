@@ -52,8 +52,8 @@ def hero(t):
 <path d="M838 282 L930 224 L1010 268 L1076 238 L1136 272 L1136 316 L838 316 Z" fill="{t['hill']}" opacity="0.8"/>
 </g>
 <rect x="838" y="64" width="298" height="252" fill="none" stroke="{t['line']}"/>
-<text x="838" y="344" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t['muted']}">PLATE I — LIGHT, HELD STILL</text>
-<text x="1136" y="344" text-anchor="end" font-family="{MONO}" font-size="13" fill="{t['faint']}">szark.org</text>
+<text x="838" y="344" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{t['muted']}">PLATE I — LIGHT, HELD STILL</text>
+<text x="1136" y="344" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t['faint']}">szark.org</text>
 {grain(w, h, 0.05)}
 </svg>
 '''
