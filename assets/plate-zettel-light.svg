@@ -29,6 +29,8 @@
 </defs>
 <g clip-path="url(#cc)">
 <rect width="600" height="320" fill="#fbf8f1"/>
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d8cfbe"/></pattern></defs>
+<rect x="330" y="0" width="270" height="320" fill="url(#dots)" opacity=".5"/>
 <rect x="14" y="14" width="572" height="292" fill="none" stroke="#d8cfbe"/>
 <circle class="idxdot" cx="44" cy="60" r="4" fill="#a97b2f" style="animation-delay:1.2000000000000002s"/>
 <text x="58" y="66" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#a79c8b">04</text>

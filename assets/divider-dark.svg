@@ -10,4 +10,7 @@
 <circle r="5" fill="#d3ac63"><animateMotion dur="9s" repeatCount="indefinite" path="M20 32 Q 170 4, 320 32 T 620 32 T 920 32 T 1180 32"/></circle>
 <circle class="pulse" cx="600" cy="32" r="6" fill="none" stroke="#d3ac63"/>
 <circle cx="600" cy="32" r="3" fill="#d3ac63"/>
+<path d="M320 24 L328 32 L320 40 L312 32 Z" fill="#d3ac63" opacity=".8"/>
+<path d="M880 24 L888 32 L880 40 L872 32 Z" fill="#d3ac63" opacity=".8"/>
+<line x1="20" y1="14" x2="20" y2="50" stroke="#2b2e36"/><line x1="1180" y1="14" x2="1180" y2="50" stroke="#2b2e36"/>
 </svg>

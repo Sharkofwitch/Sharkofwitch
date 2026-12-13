@@ -55,32 +55,37 @@ PARTICLE_CSS = """
 
 # ---------------------------------------------------------------- hero
 def hero(t, theme):
-    # Text plate only: the portrait sits beside it as a real <img> in the
-    # README (embedded base64 photos do not render in iPhone WebKit).
-    # 900x425 at 71% width matches portrait.jpg (640x794) at 27% height.
+    # Pure typographic plate: NO framed motif (it read as an empty image
+    # placeholder next to the real portrait). Big serif name fills the plate;
+    # decoration is lines, arcs, ghost glyph, particles only.
     w, h = 900, 425
     roles = ["Computer Science Student", "Working Student @ dSPACE",
-              "Photographer &amp; Poet", "Chess · Arena International Master"]
+              "Photographer &amp; Poet", "Chess \u00b7 Arena International Master"]
     role_texts = ""
     for i, r in enumerate(roles):
-        role_texts += (f'<text class="role" x="92" y="296" font-family="{MONO}" '
+        role_texts += (f'<text class="role" x="92" y="318" font-family="{MONO}" '
                        f'font-size="20" letter-spacing="1" fill="{t["ink"]}" '
                        f'style="animation-delay:{i*4}s">{r}<tspan class="cursor" fill="{t["accent"]}">_</tspan></text>')
-    name = "Jakob Szarkowicz"
-    letters = "".join(
-        f'<tspan class="lt"{" dx=\"16\"" if i == 6 else ""} style="animation-delay:{0.15+i*0.045:.2f}s">{ch if ch != " " else ""}</tspan>'
-        for i, ch in enumerate(name))
-    pts = [(120, 380, 2.2, 7, 0), (300, 395, 1.6, 9, 2), (520, 385, 2, 8, 4),
-           (80, 150, 1.8, 8, 3), (430, 70, 1.4, 7, 2.5), (600, 350, 1.7, 11, 6),
-           (700, 385, 1.5, 10, 1), (840, 90, 1.8, 9, 5)]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz — computer science, photographs and poems">
+    def letters(word, base):
+        return "".join(
+            f'<tspan class="lt" style="animation-delay:{base+i*0.045:.2f}s">{ch}</tspan>'
+            for i, ch in enumerate(word))
+    pts = [(120, 390, 2.2, 7, 0), (340, 400, 1.6, 9, 2), (560, 392, 2, 8, 4),
+           (80, 120, 1.8, 8, 3), (760, 70, 1.4, 7, 2.5), (660, 360, 1.7, 11, 6),
+           (830, 300, 1.5, 10, 1), (850, 90, 1.8, 9, 5)]
+    dots = "".join(f'<circle cx="{700+ (i%6)*32}" cy="{250+(i//6)*32}" r="2.2" fill="{t["faint"]}" opacity=".55"/>'
+                   for i in range(24))
+    arcs = "".join(f'<circle cx="900" cy="0" r="{r}" fill="none" stroke="{t["line"]}" stroke-width="1.2"/>'
+                   for r in (90, 150, 215, 285))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz \u2014 computer science, photographs and poems">
 <style>
 .lt{{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}}
-@keyframes rise{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:translateY(0)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(26px)}}to{{opacity:1;transform:translateY(0)}}}}
 .fade{{animation:fadein 1.2s ease backwards}}
 @keyframes fadein{{from{{opacity:0}}to{{opacity:1}}}}
 .frame{{stroke-dasharray:2700;stroke-dashoffset:2700;animation:draw 2.6s ease .2s forwards}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
+.rule{{stroke-dasharray:820;stroke-dashoffset:820;animation:draw 1.8s ease .8s forwards}}
 .role{{opacity:0;animation:role 16s linear infinite}}
 @keyframes role{{0%{{opacity:0;transform:translateY(12px)}}3%{{opacity:1;transform:translateY(0)}}
 21%{{opacity:1;transform:translateY(0)}}25%,100%{{opacity:0;transform:translateY(-12px)}}}}
@@ -88,10 +93,10 @@ def hero(t, theme):
 @keyframes blink{{0%,55%{{opacity:1}}56%,100%{{opacity:0}}}}
 .leak{{animation:leak 14s ease-in-out infinite alternate}}
 @keyframes leak{{from{{transform:translate(0,0);opacity:.5}}to{{transform:translate(90px,28px);opacity:.9}}}}
-.spin-slow{{transform-origin:746px 118px;animation:spin 46s linear infinite}}
+.ghost{{animation:ghost 9s ease-in-out infinite alternate}}
+@keyframes ghost{{from{{transform:translateY(0)}}to{{transform:translateY(-14px)}}}}
+.orbit{{transform-origin:812px 88px;animation:spin 40s linear infinite}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
-.sun{{animation:sun 7s ease-in-out infinite alternate}}
-@keyframes sun{{from{{transform:translateY(6px)}}to{{transform:translateY(-10px)}}}}
 {PARTICLE_CSS}
 </style>
 <defs>
@@ -103,43 +108,31 @@ def hero(t, theme):
 <stop offset="1" stop-color="{t['accent']}">
 <animate attributeName="offset" values="0;1;0" dur="7s" repeatCount="indefinite"/></stop>
 </linearGradient>
-<linearGradient id="scenegrad" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="{t['sky2']}"/><stop offset="1" stop-color="{t['sky1']}"/>
-</linearGradient>
 <radialGradient id="leakg"><stop offset="0" stop-color="{t['glow']}" stop-opacity=".65"/>
 <stop offset="1" stop-color="{t['glow']}" stop-opacity="0"/></radialGradient>
 <clipPath id="card"><rect width="{w}" height="{h}"/></clipPath>
-<clipPath id="scene"><rect x="664" y="58" width="180" height="238"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="{w}" height="{h}" fill="url(#bggrad)"/>
-<ellipse class="leak" cx="200" cy="40" rx="360" ry="160" fill="url(#leakg)"/>
-<ellipse class="leak" cx="820" cy="400" rx="320" ry="140" fill="url(#leakg)" style="animation-delay:-7s"/>
+{arcs}
+<text class="ghost" x="688" y="330" font-family="{SERIF}" font-style="italic" font-size="300" fill="{t['accent']}" opacity=".10">J</text>
+<ellipse class="leak" cx="200" cy="30" rx="380" ry="160" fill="url(#leakg)"/>
+<ellipse class="leak" cx="840" cy="410" rx="320" ry="140" fill="url(#leakg)" style="animation-delay:-7s"/>
+{dots}
 {particles(t, pts)}
 <rect class="frame" x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{t['line']}" stroke-width="1.5"/>
-<text class="fade" x="56" y="72" font-family="{MONO}" font-size="14" letter-spacing="4.5" fill="{t['muted']}" style="animation-delay:.1s">GITHUB · SHARKOFWITCH</text>
-<rect class="fade" x="56" y="90" width="110" height="3" fill="url(#accentgrad)" style="animation-delay:.35s"/>
-<text x="52" y="172" font-family="{SERIF}" font-size="63" fill="{t['ink']}">{letters}</text>
-<text class="fade" x="56" y="222" font-family="{SERIF}" font-style="italic" font-size="27" fill="{t['muted']}" style="animation-delay:1s">Computer science, photographs &amp; poems.</text>
-<text class="fade" x="56" y="296" font-family="{MONO}" font-size="20" fill="{t['accent']}" style="animation-delay:1.2s">&gt;</text>
+<text class="fade" x="56" y="66" font-family="{MONO}" font-size="14" letter-spacing="4.5" fill="{t['muted']}" style="animation-delay:.1s">GITHUB \u00b7 SHARKOFWITCH \u00b7 EST. PADERBORN</text>
+<rect class="fade" x="56" y="82" width="130" height="3" fill="url(#accentgrad)" style="animation-delay:.35s"/>
+<text x="52" y="168" font-family="{SERIF}" font-size="88" fill="{t['ink']}">{letters("Jakob",0.15)}</text>
+<text x="52" y="252" font-family="{SERIF}" font-size="88" fill="{t['ink']}">{letters("Szarkowicz",0.45)}<tspan class="fade" fill="{t['accent']}" style="animation-delay:1s">.</tspan></text>
+<text class="fade" x="56" y="318" font-family="{MONO}" font-size="20" fill="{t['accent']}" style="animation-delay:1.2s">&gt;</text>
 {role_texts}
-<line class="fade" x1="56" y1="330" x2="620" y2="330" stroke="{t['line']}" style="animation-delay:1.3s"/>
-<text class="fade" x="56" y="362" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
-<text class="fade" x="56" y="388" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.55s">WORKING STUDENT · DSPACE · PADERBORN</text>
-<g clip-path="url(#scene)">
-<rect x="664" y="58" width="180" height="238" fill="url(#scenegrad)"/>
-<circle class="sun" cx="788" cy="128" r="30" fill="{t['accent']}" opacity=".9"/>
-<path d="M664 296 L716 208 L762 252 L800 222 L844 258 L844 296 Z" fill="{t['hill']}"/>
-<path d="M664 296 L700 240 L744 272 L786 246 L844 282 L844 296 Z" fill="{t['ink']}" opacity=".28"/>
-</g>
-<rect x="664" y="58" width="180" height="238" fill="none" stroke="{t['accent']}" stroke-width="1.5"/>
-<g class="spin-slow" opacity=".85">
-<circle cx="746" cy="118" r="16" fill="none" stroke="{t['accent']}" stroke-dasharray="4 6"/>
-</g>
-<circle cx="746" cy="118" r="3.5" fill="{t['accent']}"/>
-<text class="fade" x="664" y="326" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{t['muted']}" style="animation-delay:1.6s">PLATE I — LIGHT</text>
-<text class="fade" x="844" y="326" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t['faint']}" style="animation-delay:1.6s">szark.org</text>
-<text class="fade" x="664" y="388" font-family="{SERIF}" font-style="italic" font-size="16" fill="{t['muted']}" style="animation-delay:1.7s">held still →</text>
+<line class="rule" x1="56" y1="342" x2="844" y2="342" stroke="{t['line']}"/>
+<text class="fade" x="56" y="372" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK \u00b7 UNIVERSIT\u00c4T PADERBORN</text>
+<text class="fade" x="844" y="372" text-anchor="end" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.55s">DSPACE \u00b7 PHOTOGRAPHY \u00b7 CHESS</text>
+<text class="fade" x="56" y="398" font-family="{SERIF}" font-style="italic" font-size="17" fill="{t['muted']}" style="animation-delay:1.65s">Computer science, photographs &amp; poems \u2014 held still.</text>
+<g class="orbit"><circle cx="812" cy="88" r="34" fill="none" stroke="{t['accent']}" stroke-dasharray="3 7" opacity=".8"/><circle cx="846" cy="88" r="4" fill="{t['accent']}"/></g>
+<circle cx="812" cy="88" r="4" fill="{t['accent']}"/>
 {grain(w, h, 0.05)}
 </g>
 </svg>
@@ -161,6 +154,9 @@ def divider(t):
 <circle r="5" fill="{t['accent']}"><animateMotion dur="9s" repeatCount="indefinite" path="M20 32 Q 170 4, 320 32 T 620 32 T 920 32 T 1180 32"/></circle>
 <circle class="pulse" cx="600" cy="32" r="6" fill="none" stroke="{t['accent']}"/>
 <circle cx="600" cy="32" r="3" fill="{t['accent']}"/>
+<path d="M320 24 L328 32 L320 40 L312 32 Z" fill="{t['accent']}" opacity=".8"/>
+<path d="M880 24 L888 32 L880 40 L872 32 Z" fill="{t['accent']}" opacity=".8"/>
+<line x1="20" y1="14" x2="20" y2="50" stroke="{t['line']}"/><line x1="1180" y1="14" x2="1180" y2="50" stroke="{t['line']}"/>
 </svg>
 '''
 
@@ -247,6 +243,8 @@ def card(t, idx, title, d1, d2, label, kind, order):
 </defs>
 <g clip-path="url(#cc)">
 <rect width="{w}" height="{h}" fill="{t['panel']}"/>
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="{t['line']}"/></pattern></defs>
+<rect x="330" y="0" width="270" height="{h}" fill="url(#dots)" opacity=".5"/>
 <rect x="14" y="14" width="{w-28}" height="{h-28}" fill="none" stroke="{t['line']}"/>
 <circle class="idxdot" cx="44" cy="60" r="4" fill="{t['accent']}" style="animation-delay:{order*0.4}s"/>
 <text x="58" y="66" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['faint']}">{idx}</text>
@@ -373,6 +371,106 @@ def footer(t):
 '''
 
 
+# ---------------------------------------------------------------- captions
+def caption(t, left, right, w):
+    h = 44
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{left} {right}">
+<style>.fade{{animation:fadein 1.2s ease .4s backwards}}@keyframes fadein{{from{{opacity:0}}to{{opacity:1}}}}</style>
+<rect width="{w}" height="{h}" fill="{t['bg']}"/>
+<line x1="0" y1="6" x2="{w}" y2="6" stroke="{t['accent']}" stroke-width="2"/>
+<text class="fade" x="2" y="32" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['muted']}">{left}</text>
+<text class="fade" x="{w-2}" y="32" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['faint']}">{right}</text>
+</svg>
+'''
+
+
+# ---------------------------------------------------------------- headers
+SECTIONS = [
+    ("work", "01", "Selected Work", "SIX PLATES \u00b7 WEB, MAC, BROWSER"),
+    ("stack", "02", "Stack", "TOOLS OF THE TRADE"),
+    ("live", "03", "GitHub, Live", "NUMBERS, UPDATED BY THEMSELVES"),
+    ("photo", "04", "Photography &amp; Chess", "LIGHT, HELD STILL \u00b7 64 SQUARES"),
+    ("contact", "05", "Contact", "SAY HELLO"),
+]
+
+
+def header(t, idx, title, sub):
+    w, h = 1200, 118
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+<style>
+.rule{{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s ease .2s forwards}}
+@keyframes draw{{to{{stroke-dashoffset:0}}}}
+.fade{{animation:fadein 1.1s ease backwards}}
+@keyframes fadein{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:translateY(0)}}}}
+.idxdot{{animation:dot 2.8s ease-in-out infinite}}
+@keyframes dot{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
+</style>
+<rect width="{w}" height="{h}" fill="{t['bg']}"/>
+<circle class="idxdot" cx="10" cy="44" r="5" fill="{t['accent']}"/>
+<text class="fade" x="28" y="52" font-family="{MONO}" font-size="17" letter-spacing="4" fill="{t['faint']}">{idx}</text>
+<text class="fade" x="96" y="66" font-family="{SERIF}" font-size="52" fill="{t['ink']}" style="animation-delay:.15s">{title}</text>
+<text class="fade" x="1190" y="52" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['muted']}" style="animation-delay:.35s">{sub}</text>
+<line class="rule" x1="0" y1="94" x2="{w}" y2="94" stroke="{t['accent']}" stroke-width="2"/>
+<line x1="0" y1="102" x2="{w}" y2="102" stroke="{t['line']}"/>
+</svg>
+'''
+
+
+# ---------------------------------------------------------------- chess
+def chess(t, theme):
+    w, h = 1200, 430
+    bx, by, sq = 56, 47, 42
+    squares = ""
+    for r in range(8):
+        for c in range(8):
+            fill = t["sky1"] if (r + c) % 2 == 0 else t["hill"]
+            squares += f'<rect x="{bx+c*sq}" y="{by+r*sq}" width="{sq}" height="{sq}" fill="{fill}" opacity="{0.55 if (r+c)%2 else 0.9}"/>'
+    pieces = [(0,0,"\u265c"),(1,0,"\u265e"),(2,0,"\u265d"),(3,0,"\u265b"),(4,0,"\u265a"),(5,0,"\u265d"),(6,0,"\u265e"),(7,0,"\u265c"),
+              (0,7,"\u2656"),(1,7,"\u2658"),(2,7,"\u2657"),(3,7,"\u2655"),(4,7,"\u2654"),(5,7,"\u2657"),(6,7,"\u2658"),(7,7,"\u2656"),
+              (4,4,"\u2659"),(3,3,"\u265f")]
+    glyphs = ""
+    for c, r, g in pieces:
+        dark_piece = r < 4
+        glyphs += (f'<text x="{bx+c*sq+sq/2}" y="{by+r*sq+32}" text-anchor="middle" '
+                   f'font-size="34" fill="{t["ink"] if dark_piece else t["bg"]}" '
+                   f'stroke="{t["bg"] if dark_piece else t["ink"]}" stroke-width=".6">{g}</text>')
+    # knight tour path across board
+    pts = [(1,7),(2,5),(4,4),(6,5),(7,3),(5,2),(3,3),(1,4),(2,6),(4,7),(6,6),(7,4)]
+    path = "M" + " L".join(f"{bx+c*sq+sq/2} {by+r*sq+sq/2}" for c, r in pts)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Chess \u2014 FIDE Arena International Master">
+<style>
+.fade{{animation:fadein 1.2s ease backwards}}
+@keyframes fadein{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:translateY(0)}}}}
+.tour{{stroke-dasharray:9 8;animation:dash 1.4s linear infinite}}
+@keyframes dash{{to{{stroke-dashoffset:-34}}}}
+.frame{{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s ease .2s forwards}}
+@keyframes draw{{to{{stroke-dashoffset:0}}}}
+.knight{{animation:floaty 4.5s ease-in-out infinite}}
+@keyframes floaty{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-8px)}}}}
+{PARTICLE_CSS}
+</style>
+<defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="{t['bg']}"/><stop offset="1" stop-color="{t['sky1']}"/></linearGradient></defs>
+<rect width="{w}" height="{h}" fill="url(#cbg)"/>
+<rect class="frame" x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{t['line']}" stroke-width="1.5"/>
+{squares}
+<rect x="{bx}" y="{by}" width="{8*sq}" height="{8*sq}" fill="none" stroke="{t['accent']}" stroke-width="2"/>
+<path class="tour" d="{path}" fill="none" stroke="{t['accent']}" stroke-width="2.5" opacity=".85"/>
+<circle r="6" fill="{t['accent']}"><animateMotion dur="14s" repeatCount="indefinite" path="{path}"/></circle>
+{glyphs}
+<text class="fade" x="470" y="104" font-family="{MONO}" font-size="14" letter-spacing="4" fill="{t['muted']}">AWAY FROM THE SCREEN</text>
+<text class="fade" x="466" y="172" font-family="{SERIF}" font-size="58" fill="{t['ink']}" style="animation-delay:.2s">Chess, seriously.</text>
+<text class="fade" x="470" y="224" font-family="{SERIF}" font-style="italic" font-size="25" fill="{t['muted']}" style="animation-delay:.4s">FIDE Arena International Master \u2014</text>
+<text class="fade" x="470" y="260" font-family="{SERIF}" font-style="italic" font-size="25" fill="{t['muted']}" style="animation-delay:.55s">calculation as a quiet sport.</text>
+<line x1="470" y1="292" x2="760" y2="292" stroke="{t['accent']}" stroke-width="2"/>
+<text class="fade" x="470" y="330" font-family="{MONO}" font-size="14" letter-spacing="2.5" fill="{t['muted']}" style="animation-delay:.7s">THE DOTTED LINE IS A KNIGHT\u2019S TOUR.</text>
+<text class="knight" x="1050" y="356" text-anchor="middle" font-size="120" fill="{t['accent']}" opacity=".9">\u265e</text>
+{particles(t, [(520,390,2,8,0),(820,60,1.6,9,3),(1080,90,2,10,5)])}
+{grain(w, h, 0.05)}
+</svg>
+'''
+
+
 def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
@@ -382,7 +480,12 @@ def main():
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
             f"footer-v2-{name}.svg": footer(t),
+            f"caption-hero-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
+            f"caption-portrait-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "JAKOB", 340),
+            f"chess-{name}.svg": chess(t, name),
         }
+        for key, idx, title, sub in SECTIONS:
+            files[f"header-{key}-{name}.svg"] = header(t, idx, title, sub)
         for order, (key, idx, title, d1, d2, label, kind) in enumerate(PROJECTS):
             files[f"plate-{key}-{name}.svg"] = card(t, idx, title, d1, d2, label, kind, order)
         for fn, content in files.items():
