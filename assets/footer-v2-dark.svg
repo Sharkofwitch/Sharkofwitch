@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Keep it retro, keep it sharp.">
+<style>
+.gradline{animation:slide 5s linear infinite}
+@keyframes slide{to{transform:translateX(-240px)}}
+.fade{animation:fadein 1.4s ease .3s backwards}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+.pt{opacity:0;animation:float linear infinite}
+@keyframes float{0%{opacity:0;transform:translateY(14px)}18%{opacity:.75}
+55%{opacity:.35}100%{opacity:0;transform:translateY(-46px)}}
+
+</style>
+<defs><linearGradient id="fl" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+<stop offset="0" stop-color="#d3ac63"/><stop offset=".5" stop-color="#f0d49a"/>
+<stop offset="1" stop-color="#d3ac63"/></linearGradient></defs>
+<rect width="1200" height="190" fill="#0e0f12"/>
+<rect class="gradline" x="0" y="18" width="1440" height="3" fill="url(#fl)"/>
+<circle class="pt" cx="200" cy="150" r="2" fill="#d3ac63" style="animation-duration:8s;animation-delay:0s"/><circle class="pt" cx="520" cy="165" r="1.6" fill="#d3ac63" style="animation-duration:10s;animation-delay:3s"/><circle class="pt" cx="860" cy="150" r="2" fill="#d3ac63" style="animation-duration:9s;animation-delay:5s"/><circle class="pt" cx="1050" cy="120" r="1.5" fill="#d3ac63" style="animation-duration:7s;animation-delay:2s"/>
+<text class="fade" x="600" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#ece6d8">Keep it retro, keep it sharp.</text>
+<text class="fade" x="600" y="150" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" letter-spacing="3" fill="#9d9688" style="animation-delay:.7s">CONTACT@SZARK.ORG · SZARK.ORG · JSZ1.ME · LINKEDIN</text>
+</svg>

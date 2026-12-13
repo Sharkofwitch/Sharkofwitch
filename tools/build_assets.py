@@ -70,7 +70,7 @@ def hero(t, theme):
     pts = [(150, 470, 2.2, 7, 0), (300, 500, 1.6, 9, 2), (520, 480, 2, 8, 4),
            (680, 505, 1.5, 10, 1), (90, 180, 1.8, 8, 3), (760, 120, 2, 9, 5),
            (430, 90, 1.4, 7, 2.5), (620, 440, 1.7, 11, 6)]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz — computer science, photographs and poems">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz — computer science, photographs and poems">
 <style>
 .lt{{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}}
 @keyframes rise{{from{{opacity:0;transform:translateY(26px)}}to{{opacity:1;transform:translateY(0)}}}}
@@ -123,10 +123,8 @@ def hero(t, theme):
 {role_texts}
 <text class="fade" x="72" y="470" font-family="{MONO}" font-size="14" letter-spacing="2.5" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
 <g clip-path="url(#arch)">
-<image href="data:image/jpeg;base64,{PORTRAIT_B64}" x="848" y="78" width="294" height="392" preserveAspectRatio="xMidYMid slice"/>
+<image href="data:image/jpeg;base64,{PORTRAIT_B64}" xlink:href="data:image/jpeg;base64,{PORTRAIT_B64}" x="848" y="78" width="294" height="392" preserveAspectRatio="xMidYMid slice"/>
 <rect x="860" y="91" width="270" height="381" fill="url(#duo)"/>
-<rect x="860" y="91" width="270" height="381" fill="{t['accent']}" opacity="0.07"/>
-<ellipse class="leak" cx="920" cy="150" rx="190" ry="260" fill="url(#leakg)" opacity=".55"/>
 </g>
 <path class="arch" d="M860 472 L860 226 A135 135 0 0 1 1130 226 L1130 472" fill="none" stroke="{t['accent']}" stroke-width="2"/>
 <g class="spin-slow" opacity=".8">
@@ -372,11 +370,11 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-v4-{name}.svg": hero(t, name),
+            f"hero-v5-{name}.svg": hero(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
-            f"footer-{name}.svg": footer(t),
+            f"footer-v2-{name}.svg": footer(t),
         }
         for order, (key, idx, title, d1, d2, label, kind) in enumerate(PROJECTS):
             files[f"plate-{key}-{name}.svg"] = card(t, idx, title, d1, d2, label, kind, order)

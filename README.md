@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v4-dark.svg"><img src="assets/hero-v4-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v5-dark.svg"><img src="assets/hero-v5-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture>
 
 <!--
   Profile README. All artwork is generated, animated SVG (light + dark):
@@ -71,4 +71,4 @@ everything above. Away from the screen: chess, FIDE Arena International Master.
 - LinkedIn: [in/szark](https://www.linkedin.com/in/szark/)
 - Web: [szark.org](https://www.szark.org/) · [jsz1.me](https://jsz1.me)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt="Keep it retro, keep it sharp."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-v2-dark.svg"><img src="assets/footer-v2-light.svg" width="100%" alt="Keep it retro, keep it sharp."></picture>
