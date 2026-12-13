@@ -1,5 +1,5 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.jpg"><img src="assets/banner-light.jpg" width="100%" alt="Jakob Szarkowicz, computer science, photographs and poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/roles-v2-dark.svg"><img src="assets/roles-v2-light.svg" width="100%" alt="Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/roles-v3-dark.svg"><img src="assets/roles-v3-light.svg" width="100%" alt="Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master"></picture>
 
 Computer Science student at **Universität Paderborn**, working student at **dSPACE**. I build for the web and small macOS apps, care about data security, and have a weak spot for retro interfaces.
 

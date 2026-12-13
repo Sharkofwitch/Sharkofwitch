@@ -352,14 +352,24 @@ def filmstrip(t, theme):
 def roles(t):
     # SMIL opacity cycle (robust in iPhone WebKit); escape & as &amp; --
     # a raw & makes the SVG invalid XML and WebKit shows a broken image.
+    # keyTimes MUST end at 1, otherwise the animation is invalid and the
+    # base opacity wins (roles-v2 bug: keyTimes ended at 0.25, text invisible).
+    # All roles share one 16s timeline, crossfading every 4s; the first role
+    # is visible by default (opacity=1) so static renderers show text too.
     labels = ["Computer Science Student", "Working Student @ dSPACE",
               "Photographer &amp; Poet", "Chess \u00b7 Arena International Master"]
+    windows = [
+        ("1", "1;1;0;0;1", "0;0.23;0.25;0.98;1"),
+        ("0", "0;0;1;1;0;0", "0;0.23;0.25;0.48;0.5;1"),
+        ("0", "0;0;1;1;0;0", "0;0.48;0.5;0.73;0.75;1"),
+        ("0", "0;0;1;1;0", "0;0.73;0.75;0.98;1"),
+    ]
     texts = ""
-    for i, label in enumerate(labels):
+    for label, (base, values, key_times) in zip(labels, windows):
         texts += (f'<text x="600" y="38" text-anchor="middle" font-family="{MONO}" '
-                  f'font-size="24" letter-spacing="2" fill="{t["ink"]}" opacity="0">{label}'
-                  f'<animate attributeName="opacity" values="0;1;1;0" '
-                  f'keyTimes="0;0.03;0.22;0.25" dur="16s" begin="{i*4}s" '
+                  f'font-size="24" letter-spacing="2" fill="{t["ink"]}" opacity="{base}">{label}'
+                  f'<animate attributeName="opacity" values="{values}" '
+                  f'keyTimes="{key_times}" dur="16s" begin="0s" '
                   f'repeatCount="indefinite"/></text>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="56" viewBox="0 0 1200 56" role="img" aria-label="Computer Science Student, Working Student at dSPACE, Photographer and Poet, Chess Arena International Master">
 <rect width="1200" height="56" fill="{t["bg"]}"/>
@@ -499,7 +509,7 @@ def main():
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
             f"footer-v3-{name}.svg": footer(t),
-            f"roles-v2-{name}.svg": roles(t),
+            f"roles-v3-{name}.svg": roles(t),
             f"caption-hero-v2-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
             f"caption-portrait-v2-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "EST. 2006", 340),
             f"chess-{name}.svg": chess(t, name),
