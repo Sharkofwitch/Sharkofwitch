@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="235" viewBox="0 0 600 320" role="img" aria-label="zettel">
+<style>
+.motif-spin{transform-origin:512px 86px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{animation:dot 2.4s ease-in-out infinite}
+@keyframes dot{0%,100%{opacity:.35}50%{opacity:1}}
+.dock{animation:dock 3.2s ease-in-out infinite}
+@keyframes dock{0%,100%{opacity:.45}50%{opacity:1}}
+.wline{stroke-dasharray:52;stroke-dashoffset:52;animation:wline 4.2s ease-in-out infinite}
+@keyframes wline{0%{stroke-dashoffset:52}45%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-52}}
+.hashfloat{animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.flap{animation:flap 3.6s ease-in-out infinite;transform-origin:512px 64px}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+.shimmer{opacity:0;animation:shimmer 6.5s ease-in-out infinite}
+@keyframes shimmer{0%,55%{transform:translateX(-260px) skewX(-18deg);opacity:0}
+70%{opacity:.5}90%,100%{transform:translateX(760px) skewX(-18deg);opacity:0}}
+.idxdot{animation:dot 2.8s ease-in-out infinite}
+.arrow{animation:arrow 2.6s ease-in-out infinite}
+@keyframes arrow{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+</style>
+<defs>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8a6f35" stop-opacity="0"/>
+<stop offset=".5" stop-color="#8a6f35" stop-opacity=".35"/>
+<stop offset="1" stop-color="#8a6f35" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="cc"><rect width="600" height="320"/></clipPath>
+</defs>
+<g clip-path="url(#cc)">
+<rect width="600" height="320" fill="#14161b"/>
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#2b2e36"/></pattern></defs>
+<rect x="330" y="0" width="270" height="320" fill="url(#dots)" opacity=".5"/>
+<rect x="14" y="14" width="572" height="292" fill="none" stroke="#2b2e36"/>
+<circle class="idxdot" cx="44" cy="60" r="4" fill="#d3ac63" style="animation-delay:1.2000000000000002s"/>
+<text x="58" y="66" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="3" fill="#5d594f">04</text>
+<text class="hashfloat" x="512" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#d3ac63">#</text>
+<text x="44" y="152" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#ece6d8">zettel</text>
+<text x="44" y="196" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#9d9688">Markdown editor in your browser.</text>
+<text x="44" y="224" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#9d9688">Nothing to install — just write.</text>
+<line x1="44" y1="262" x2="104" y2="262" stroke="#d3ac63" stroke-width="2"/>
+<text x="44" y="290" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" letter-spacing="2" fill="#9d9688">ZETTEL.JSZ1.ME</text>
+<text class="arrow" x="542" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#d3ac63">→</text>
+<rect class="shimmer" x="0" y="-40" width="150" height="400" fill="url(#sheen)" style="animation-delay:3.3000000000000003s"/>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="600" height="320" filter="url(#g)" opacity="0.04" pointer-events="none"/>
+</g>
+</svg>
