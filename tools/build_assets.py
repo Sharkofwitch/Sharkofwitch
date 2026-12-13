@@ -94,8 +94,11 @@ def motif(kind, t, cx=512, cy=86):
 
 
 def card(t, idx, title, d1, d2, label, kind):
+    # Design on a 600x320 canvas, but declare a 440px natural width so two
+    # cards fit side by side in the README column (Markdown images have no
+    # width attribute). viewBox keeps all type proportional at that size.
     w, h = 600, 320
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="235" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
 <rect width="{w}" height="{h}" fill="{t['panel']}"/>
 <rect x="14" y="14" width="{w-28}" height="{h-28}" fill="none" stroke="{t['line']}"/>
 <text x="44" y="66" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['faint']}">{idx}</text>
@@ -113,8 +116,12 @@ def card(t, idx, title, d1, d2, label, kind):
 
 def main():
     os.makedirs(ROOT, exist_ok=True)
+    for stale in ("hero-light.svg", "hero-dark.svg"):
+        path = os.path.join(ROOT, stale)
+        if os.path.exists(path):
+            os.remove(path)
     for name, t in THEMES.items():
-        with open(os.path.join(ROOT, f"hero-{name}.svg"), "w") as f:
+        with open(os.path.join(ROOT, f"hero-v2-{name}.svg"), "w") as f:
             f.write(hero(t))
         for key, idx, title, d1, d2, label, kind in PROJECTS:
             with open(os.path.join(ROOT, f"card-{key}-{name}.svg"), "w") as f:
