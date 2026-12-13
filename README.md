@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v3-dark.svg"><img src="assets/hero-v3-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v4-dark.svg"><img src="assets/hero-v4-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture>
 
 <!--
   Profile README. All artwork is generated, animated SVG (light + dark):
@@ -47,12 +47,12 @@ about shipping things that work. Sometimes I just code for the vibe.
 #### `GITHUB, LIVE`
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Sharkofwitch&show_icons=true&hide_border=true&bg_color=00000000&title_color=d3ac63&text_color=ece6d8&icon_color=d3ac63"><img src="https://github-readme-stats.vercel.app/api?username=Sharkofwitch&show_icons=true&hide_border=true&bg_color=00000000&title_color=a97b2f&text_color=1b1813&icon_color=a97b2f" width="49%" alt="Jakob's GitHub stats"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Sharkofwitch&hide_border=true&background=00000000&ring=d3ac63&fire=d3ac63&currStreakLabel=d3ac63&sideLabels=ece6d8&dates=9d9688&currStreakNum=ece6d8&sideNums=ece6d8"><img src="https://streak-stats.demolab.com/?user=Sharkofwitch&hide_border=true&background=00000000&ring=a97b2f&fire=a97b2f&currStreakLabel=a97b2f&sideLabels=1b1813&dates=6f675a&currStreakNum=1b1813&sideNums=1b1813" width="49%" alt="Jakob's contribution streak"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=Sharkofwitch&show_icons=true&hide_border=false&border_color=2b2e36&bg_color=0e0f12&card_width=470&title_color=d3ac63&text_color=ece6d8&icon_color=d3ac63"><img src="https://github-readme-stats.vercel.app/api?username=Sharkofwitch&show_icons=true&hide_border=false&border_color=d8cfbe&bg_color=f7f3ec&card_width=470&title_color=a97b2f&text_color=1b1813&icon_color=a97b2f" width="49%" alt="Jakob's GitHub stats"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=Sharkofwitch&hide_border=false&border=2b2e36&background=0e0f12&card_width=470&ring=d3ac63&fire=d3ac63&currStreakLabel=d3ac63&sideLabels=ece6d8&dates=9d9688&currStreakNum=ece6d8&sideNums=ece6d8"><img src="https://streak-stats.demolab.com/?user=Sharkofwitch&hide_border=false&border=d8cfbe&background=f7f3ec&card_width=470&ring=a97b2f&fire=a97b2f&currStreakLabel=a97b2f&sideLabels=1b1813&dates=6f675a&currStreakNum=1b1813&sideNums=1b1813" width="49%" alt="Jakob's contribution streak"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Sharkofwitch&layout=compact&hide_border=true&bg_color=00000000&title_color=d3ac63&text_color=ece6d8"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sharkofwitch&layout=compact&hide_border=true&bg_color=00000000&title_color=a97b2f&text_color=1b1813" width="62%" alt="Most used languages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=Sharkofwitch&layout=compact&hide_border=false&border_color=2b2e36&bg_color=0e0f12&card_width=470&title_color=d3ac63&text_color=ece6d8"><img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Sharkofwitch&layout=compact&hide_border=false&border_color=d8cfbe&bg_color=f7f3ec&card_width=470&title_color=a97b2f&text_color=1b1813" width="49%" alt="Most used languages"></picture>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg"><img src="assets/divider-light.svg" width="100%" alt=""></picture>

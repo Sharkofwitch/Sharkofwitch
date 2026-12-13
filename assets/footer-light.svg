@@ -13,6 +13,7 @@
 <defs><linearGradient id="fl" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
 <stop offset="0" stop-color="#a97b2f"/><stop offset=".5" stop-color="#c9a24d"/>
 <stop offset="1" stop-color="#a97b2f"/></linearGradient></defs>
+<rect width="1200" height="190" fill="#f7f3ec"/>
 <rect class="gradline" x="0" y="18" width="1440" height="3" fill="url(#fl)"/>
 <circle class="pt" cx="200" cy="150" r="2" fill="#a97b2f" style="animation-duration:8s;animation-delay:0s"/><circle class="pt" cx="520" cy="165" r="1.6" fill="#a97b2f" style="animation-duration:10s;animation-delay:3s"/><circle class="pt" cx="860" cy="150" r="2" fill="#a97b2f" style="animation-duration:9s;animation-delay:5s"/><circle class="pt" cx="1050" cy="120" r="1.5" fill="#a97b2f" style="animation-duration:7s;animation-delay:2s"/>
 <text class="fade" x="600" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#1b1813">Keep it retro, keep it sharp.</text>

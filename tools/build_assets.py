@@ -79,8 +79,6 @@ def hero(t, theme):
 .frame{{stroke-dasharray:3400;stroke-dashoffset:3400;animation:draw 2.6s ease .2s forwards}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
 .arch{{stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.2s ease .5s forwards}}
-.kb{{transform-origin:995px 260px;animation:kb 22s ease-in-out infinite alternate}}
-@keyframes kb{{from{{transform:scale(1) translate(0,0)}}to{{transform:scale(1.09) translate(-12px,-14px)}}}}
 .role{{opacity:0;animation:role 16s linear infinite}}
 @keyframes role{{0%{{opacity:0;transform:translateY(12px)}}3%{{opacity:1;transform:translateY(0)}}
 21%{{opacity:1;transform:translateY(0)}}25%,100%{{opacity:0;transform:translateY(-12px)}}}}
@@ -125,9 +123,10 @@ def hero(t, theme):
 {role_texts}
 <text class="fade" x="72" y="470" font-family="{MONO}" font-size="14" letter-spacing="2.5" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
 <g clip-path="url(#arch)">
-<image class="kb" href="data:image/jpeg;base64,{PORTRAIT_B64}" x="848" y="78" width="294" height="392" preserveAspectRatio="xMidYMid slice"/>
+<image href="data:image/jpeg;base64,{PORTRAIT_B64}" x="848" y="78" width="294" height="392" preserveAspectRatio="xMidYMid slice"/>
 <rect x="860" y="91" width="270" height="381" fill="url(#duo)"/>
 <rect x="860" y="91" width="270" height="381" fill="{t['accent']}" opacity="0.07"/>
+<ellipse class="leak" cx="920" cy="150" rx="190" ry="260" fill="url(#leakg)" opacity=".55"/>
 </g>
 <path class="arch" d="M860 472 L860 226 A135 135 0 0 1 1130 226 L1130 472" fill="none" stroke="{t['accent']}" stroke-width="2"/>
 <g class="spin-slow" opacity=".8">
@@ -360,6 +359,7 @@ def footer(t):
 <defs><linearGradient id="fl" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
 <stop offset="0" stop-color="{t['accent']}"/><stop offset=".5" stop-color="{t['accent2']}"/>
 <stop offset="1" stop-color="{t['accent']}"/></linearGradient></defs>
+<rect width="{w}" height="{h}" fill="{t['bg']}"/>
 <rect class="gradline" x="0" y="18" width="{w+240}" height="3" fill="url(#fl)"/>
 {particles(t, pts)}
 <text class="fade" x="600" y="104" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="40" fill="{t['ink']}">Keep it retro, keep it sharp.</text>
@@ -372,7 +372,7 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-v3-{name}.svg": hero(t, name),
+            f"hero-v4-{name}.svg": hero(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
