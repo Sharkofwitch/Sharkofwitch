@@ -1,10 +1,11 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.jpg"><img src="assets/banner-light.jpg" width="100%" alt="Jakob Szarkowicz — computer science, photographs &amp; poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE. Plate I — the work and the author."></picture><br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/roles-strip-dark.svg"><img src="assets/roles-strip-light.svg" width="100%" alt="Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master"></picture></p>
+<table cellspacing="0" cellpadding="0"><tr><td width="68%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-anim-dark.svg"><img src="assets/hero-anim-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs &amp; poems. Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master. B.Sc. Informatik, Universität Paderborn. Plate I — the work and the author."></picture></td><td width="32%" valign="top"><a href="https://www.szark.org/"><img src="assets/portrait.jpg" width="100%" alt="Jakob Szarkowicz"></a></td></tr></table>
 
 <!--
-  Profile README. Hero banner is composed (portrait integrated into the
-  plate): tools/build_banner.py -> assets/banner-{light,dark}.jpg.
-  All other artwork is generated, animated SVG (light + dark):
-  edit tools/build_assets.py, then run `python3 tools/build_assets.py`.
+  Profile README. Hero: animated SVG plate (roles cycle inside it,
+  assets/hero-anim-{light,dark}.svg) beside the real portrait.jpg in one
+  table field. Photostrip: one animated element (assets/photostrip.webp,
+  tools/build_photostrip.py). Other artwork: generated animated SVG
+  (light + dark) via tools/build_assets.py.
 -->
 
 <p align="center">
@@ -61,11 +62,10 @@ about shipping things that work. Sometimes I just code for the vibe.
 
 Photographs paired with poems live at **[szark.org](https://www.szark.org/)** —
 shot on a Leica T and a Yashica film camera, the quiet counterpart to
-everything above. Six frames from the gallery, as one strip:
+everything above.
 
-<table><tr><td colspan="6"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sprocket-dark.svg"><img src="assets/sprocket-light.svg" width="100%" alt=""></picture></td></tr><tr><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/between-the-lights-cmui6to6800017rf84v53xmpc"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1790414929855-between-the-lights.jpeg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Between the Lights — Taipei · 2026"></a><br><sub><b>Between the Lights</b><br>Taipei · 2026</sub></td><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/standing-still-while-the-light-moves-on-cmn29qxbn00002seczrx2quft"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1774214904586-standing-still-while-the-light-moves-on.jpeg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Standing Still While the Light Moves On — Paderborn · 2026"></a><br><sub><b>Standing Still While the Light Moves On</b><br>Paderborn · 2026</sub></td><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/where-the-grass-glows-and-time-slows-cmn2abjz500022secq0sf9xro"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1774215868416-where-the-grass-glows-and-time-slows.jpeg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Where the Grass Glows and Time Slows — Paderborn · 2025"></a><br><sub><b>Where the Grass Glows and Time Slows</b><br>Paderborn · 2025</sub></td><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/effigy-at-the-edge-of-day-cmn29xfm200012sechgbixxcn"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1774215209622-effigy-at-the-edge-of-day.jpeg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Effigy at the Edge of Day — Olsztyn · 2025"></a><br><sub><b>Effigy at the Edge of Day</b><br>Olsztyn · 2025</sub></td><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/captain-of-the-sidewalk-cmeu733ek00054tfjef6c3hhn"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1756312446076-captain-of-the-sidewalk.jpg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Captain of the Sidewalk — Palma · 2025"></a><br><sub><b>Captain of the Sidewalk</b><br>Palma · 2025</sub></td><td width="16.66%" valign="top"><a href="https://www.szark.org/gallery/midday-pause-cmeu70ldt00044tfjm0dbrv3y"><img src="https://images.weserv.nl/?url=ssl:www.szark.org/api/photos/1756312329608-midday-pause.jpeg&amp;w=384&amp;h=580&amp;fit=cover&amp;q=80" width="100%" alt="Midday Pause — Palma · 2025"></a><br><sub><b>Midday Pause</b><br>Palma · 2025</sub></td></tr><tr><td colspan="6"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sprocket-dark.svg"><img src="assets/sprocket-light.svg" width="100%" alt=""></picture></td></tr></table>
+<p align="center"><a href="https://www.szark.org/gallery"><img src="assets/photostrip.webp" width="100%" alt="Photostrip — six photographs from szark.org: Between the Lights (Taipei, 2026), Standing Still While the Light Moves On (Paderborn, 2026), Where the Grass Glows and Time Slows (Paderborn, 2025), Effigy at the Edge of Day (Olsztyn, 2025), Captain of the Sidewalk (Palma, 2025), Midday Pause (Palma, 2025)"></a></p>
 
-<p align="center"><sub>All twelve photographs, each paired with a poem: <a href="https://www.szark.org/gallery">szark.org/gallery</a></sub></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/chess-dark.svg"><img src="assets/chess-light.svg" width="100%" alt="Chess — FIDE Arena International Master; the dotted line is a knight's tour"></picture>
 
