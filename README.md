@@ -1,5 +1,5 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.jpg"><img src="assets/banner-light.jpg" width="100%" alt="Jakob Szarkowicz, computer science, photographs and poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/roles-dark.svg"><img src="assets/roles-light.svg" width="100%" alt="Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/roles-v2-dark.svg"><img src="assets/roles-v2-light.svg" width="100%" alt="Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master"></picture>
 
 Computer Science student at **Universität Paderborn**, working student at **dSPACE**. I build for the web and small macOS apps, care about data security, and have a weak spot for retro interfaces.
 
@@ -42,4 +42,4 @@ Photographs paired with poems, shot on a Leica T and a Yashica film camera.
 
 [contact@szark.org](mailto:contact@szark.org?subject=Github%20Request) · [LinkedIn](https://www.linkedin.com/in/szark/) · [szark.org](https://www.szark.org/) · [jsz1.me](https://jsz1.me)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-v2-dark.svg"><img src="assets/footer-v2-light.svg" width="100%" alt="Keep it retro, keep it sharp."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-v3-dark.svg"><img src="assets/footer-v3-light.svg" width="100%" alt="Keep it retro, keep it sharp."></picture>
