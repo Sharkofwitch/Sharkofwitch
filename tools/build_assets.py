@@ -1,300 +1,125 @@
 #!/usr/bin/env python3
+"""Generate the profile README plates (hero + project cards), light & dark.
+
+Design: szark.org gallery-plate (off-white, serif, mono labels, restraint)
+meets macfolio's calm dark. Run: python3 tools/build_assets.py
 """
-Generates the SVG assets for the profile README (hero banner + project cards).
+import os
 
-    python3 tools/build_assets.py
+ROOT = os.path.join(os.path.dirname(__file__), "..", "assets")
 
-Edit tools/projects.json to change the project cards, then run the script again.
-Only the Python standard library is used.
-"""
-import json
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent.parent
-ASSETS = ROOT / "assets"
-ASSETS.mkdir(exist_ok=True)
-
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
-BG = "#0b0e14"
-PANEL = "#12161f"
-LINE = "#262d3b"
-TEXT = "#e6edf3"
-SOFT = "#b4bfd3"
-MUTED = "#7a869e"
-AMBER = "#f7c873"
-GREEN = "#9ece6a"
-CYAN = "#7dcfff"
-
-
-def esc(s):
-    return (
-        s.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-    )
-
-
-# ---------------------------------------------------------------- pixel art
-GLYPHS = {
-    "S": ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
-    "Z": ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
-    "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
-    "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
-    "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+THEMES = {
+    "light": dict(bg="#f7f3ec", panel="#fbf8f1", ink="#1b1813", muted="#6f675a",
+                  faint="#a79c8b", line="#d8cfbe", accent="#a97b2f",
+                  sky1="#e8dcc3", sky2="#c9b48a", hill="#8a7a5c"),
+    "dark": dict(bg="#0e0f12", panel="#14161b", ink="#ece6d8", muted="#9d9688",
+                 faint="#5d594f", line="#2b2e36", accent="#d3ac63",
+                 sky1="#232733", sky2="#3d4356", hill="#565d73"),
 }
 
-SPRITES = {
-    "camera": [
-        "00011100",
-        "11111111",
-        "10000001",
-        "10011001",
-        "10100101",
-        "10100101",
-        "10011001",
-        "11111111",
-    ],
-    "notebook": [
-        "01111110",
-        "10000001",
-        "10111101",
-        "10000001",
-        "10111101",
-        "10000001",
-        "10111001",
-        "01111110",
-    ],
-    "note": [
-        "11111100",
-        "10000110",
-        "10000101",
-        "10000111",
-        "10110001",
-        "10000001",
-        "10110001",
-        "11111111",
-    ],
-}
+SERIF = "Georgia, 'Times New Roman', serif"
+MONO = "'SF Mono', Menlo, Consolas, monospace"
+SANS = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
-def yinyang_svg(cx, cy, r, color, hole):
-    """Crisp vector yin-yang (right half filled, S-curve, two dots)."""
-    h = r / 2
-    d = (
-        f"M{cx:g},{cy - r:g} A{r:g},{r:g} 0 0 1 {cx:g},{cy + r:g} "
-        f"A{h:g},{h:g} 0 0 0 {cx:g},{cy:g} A{h:g},{h:g} 0 0 1 {cx:g},{cy - r:g} Z"
-    )
-    return (
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{color}" stroke-width="2.5"/>'
-        f'<path d="{d}" fill="{color}"/>'
-        f'<circle cx="{cx:g}" cy="{cy - h:g}" r="{r / 6:g}" fill="{hole}"/>'
-        f'<circle cx="{cx:g}" cy="{cy + h:g}" r="{r / 6:g}" fill="{color}"/>'
-    )
+def grain(w, h, opacity):
+    return (f'<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" '
+            f'numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>'
+            f'<rect width="{w}" height="{h}" filter="url(#g)" opacity="{opacity}"/>')
 
 
-def pixels(rows, x, y, size, color, gap=1, opacity=1.0):
-    out = []
-    for j, row in enumerate(rows):
-        for i, c in enumerate(row):
-            if c == "1":
-                out.append(
-                    f'<rect x="{x + i * size:g}" y="{y + j * size:g}" width="{size - gap:g}" '
-                    f'height="{size - gap:g}" rx="1" fill="{color}" opacity="{opacity}"/>'
-                )
-    return "".join(out)
-
-
-# ---------------------------------------------------------------- hero
-def build_hero():
-    W, H = 900, 400
-    T = 17.0
-    CW = 9.6  # char width at 16px mono
-    css = []
-
-    def pct(t):
-        return f"{t / T * 100:.3f}"
-
-    def gate(name, t_on, t_off=T - 1.0):
-        css.append(
-            f"@keyframes {name}{{0%,{pct(t_on)}%{{opacity:0}}"
-            f"{float(pct(t_on)) + 0.01:.3f}%,{pct(t_off)}%{{opacity:1}}"
-            f"{float(pct(t_off)) + 3:.3f}%,100%{{opacity:0}}}}"
-            f".{name}{{animation:{name} {T}s linear infinite}}"
-        )
-
-    body = []
-
-    def typed(k, y, cmd, t_prompt, t_start, speed):
-        n = len(cmd)
-        x0 = 40 + 2 * CW
-        width = n * CW
-        t_end = t_start + n * speed
-        gate(f"g{k}", t_prompt)
-        css.append(
-            f"@keyframes c{k}{{0%,{pct(t_start)}%{{transform:translateX(0);"
-            f"animation-timing-function:steps({n},end)}}"
-            f"{pct(t_end)}%,100%{{transform:translateX({width:g}px)}}}}"
-            f".c{k}{{animation:c{k} {T}s linear infinite}}"
-        )
-        css.append(
-            f"@keyframes u{k}{{0%,{pct(t_start)}%{{opacity:0}}"
-            f"{float(pct(t_start)) + 0.01:.3f}%,{pct(t_end + 0.35)}%{{opacity:1}}"
-            f"{float(pct(t_end + 0.35)) + 0.01:.3f}%,100%{{opacity:0}}}}"
-            f".u{k}{{animation:u{k} {T}s linear infinite}}"
-        )
-        body.append(
-            f'<g class="g{k}">'
-            f'<text x="40" y="{y}" fill="{GREEN}" font-size="16" font-weight="700">$</text>'
-            f'<text x="{x0:g}" y="{y}" fill="{TEXT}" font-size="16" textLength="{width:g}" '
-            f'lengthAdjust="spacing" xml:space="preserve">{esc(cmd)}</text>'
-            f'<rect class="cov c{k}" x="{x0:g}" y="{y - 17}" width="{width + 14:g}" height="24" fill="{BG}"/>'
-            f'<rect class="cur c{k} u{k}" x="{x0:g}" y="{y - 14}" width="9" height="18" fill="{AMBER}"/>'
-            f"</g>"
-        )
-
-    def out(k, y, text, color, t_on):
-        gate(f"o{k}", t_on)
-        body.append(
-            f'<g class="o{k}"><text x="40" y="{y}" fill="{color}" font-size="16" '
-            f'textLength="{len(text) * CW:g}" lengthAdjust="spacing" xml:space="preserve">{esc(text)}</text></g>'
-        )
-
-    typed(1, 238, "ls ~/projects", 0.5, 0.8, 0.085)
-    out(1, 264, "portfolio/  retro-notebook/  zettel/  yinyang/", CYAN, 2.4)
-    typed(2, 300, "echo $VIBE", 3.5, 3.8, 0.085)
-    out(2, 326, "retro, but sharp.", AMBER, 5.2)
-
-    gate("g3", 6.4)
-    body.append(
-        f'<g class="g3"><text x="40" y="362" fill="{GREEN}" font-size="16" font-weight="700">$</text>'
-        f'<rect class="blink" x="{40 + 2 * CW:g}" y="348" width="9" height="18" fill="{AMBER}"/></g>'
-    )
-
-    css.append(
-        "@keyframes blink{50%{opacity:0}}.blink{animation:blink 1s steps(1) infinite}"
-        "@keyframes flick{0%,100%{opacity:1}50%{opacity:.94}93%{opacity:1}94%{opacity:.82}95%{opacity:1}}"
-        ".flick{animation:flick 7s linear infinite}"
-        "@media (prefers-reduced-motion:reduce){*{animation:none!important}.cov,.cur{display:none}}"
-    )
-
-    # pixel logo
-    logo = ""
-    x = 40
-    for ch in "SZARK":
-        logo += pixels(GLYPHS[ch], x, 68, 11, AMBER, gap=1)
-        x += 5 * 11 + 11
-
-    info = [
-        ("student", "Computer Science @ UPB"),
-        ("work", "Working Student @ dSpace"),
-        ("focus", "Web Dev + Data Security"),
-        ("builds", "macOS/iOS apps, web tools"),
-    ]
-    info_svg = ""
-    for i, (k_, v) in enumerate(info):
-        y = 92 + i * 26
-        info_svg += (
-            f'<text x="430" y="{y}" fill="{AMBER}" font-size="14" font-weight="700">{k_}</text>'
-            f'<text x="500" y="{y}" fill="{TEXT}" font-size="14">{esc(v)}</text>'
-        )
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d" font-family="{MONO}">
-<title id="t">Szark's Retro Hub</title>
-<desc id="d">Terminal-style banner: Computer Science student and working student focusing on web development, data security and macOS apps.</desc>
-<style>{"".join(css)}</style>
+def hero(t):
+    w, h = 1200, 440
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz">
 <defs>
-  <clipPath id="win"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="13"/></clipPath>
-  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".045"/></pattern>
-  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{t['sky1']}"/><stop offset="1" stop-color="{t['sky2']}"/>
+</linearGradient>
+<clipPath id="plate"><rect x="838" y="64" width="298" height="252"/></clipPath>
 </defs>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="14" fill="{BG}" stroke="{LINE}"/>
-<path d="M1,40 V14 A13,13 0 0 1 14,1 H{W - 14} A13,13 0 0 1 {W - 1},14 V40 Z" fill="{PANEL}"/>
-<line x1="1" y1="40.5" x2="{W - 1}" y2="40.5" stroke="{LINE}"/>
-<circle cx="26" cy="20" r="6" fill="#ff5f56"/><circle cx="46" cy="20" r="6" fill="#ffbd2e"/><circle cx="66" cy="20" r="6" fill="#27c93f"/>
-<text x="{W / 2:g}" y="25" fill="{MUTED}" font-size="13" text-anchor="middle">szark@retro-hub: ~</text>
-
-<g class="flick">
-  <g filter="url(#glow)" opacity=".55">{logo}</g>
-  {logo}
+<rect width="{w}" height="{h}" fill="{t['bg']}"/>
+<rect x="24" y="24" width="{w-48}" height="{h-48}" fill="none" stroke="{t['line']}"/>
+<text x="72" y="96" font-family="{MONO}" font-size="15" letter-spacing="4" fill="{t['muted']}">GITHUB · SHARKOFWITCH</text>
+<line x1="72" y1="118" x2="132" y2="118" stroke="{t['accent']}" stroke-width="2"/>
+<text x="70" y="196" font-family="{SERIF}" font-size="76" fill="{t['ink']}">Jakob Szarkowicz</text>
+<text x="72" y="248" font-family="{SERIF}" font-style="italic" font-size="27" fill="{t['muted']}">Computer science, photographs &amp; poems.</text>
+<text x="72" y="322" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['ink']}">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
+<text x="72" y="350" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['muted']}">WORKING STUDENT · dSPACE</text>
+<g clip-path="url(#plate)">
+<rect x="838" y="64" width="298" height="252" fill="url(#sky)"/>
+<circle cx="1052" cy="128" r="26" fill="{t['accent']}" opacity="0.85"/>
+<path d="M838 252 L946 176 L1022 228 L1084 192 L1136 232 L1136 316 L838 316 Z" fill="{t['hill']}" opacity="0.55"/>
+<path d="M838 282 L930 224 L1010 268 L1076 238 L1136 272 L1136 316 L838 316 Z" fill="{t['hill']}" opacity="0.8"/>
 </g>
-<text x="40" y="170" fill="{MUTED}" font-size="12" letter-spacing="2">RETRO HUB // v2026.12</text>
-<line x1="400" y1="72" x2="400" y2="172" stroke="{LINE}"/>
-{info_svg}
-<line x1="40" y1="200" x2="{W - 40}" y2="200" stroke="{LINE}" stroke-dasharray="3 5"/>
-{"".join(body)}
-<g clip-path="url(#win)" pointer-events="none">
-  <rect x="1" y="41" width="{W - 2}" height="{H - 42}" fill="url(#scan)"/>
-  <rect x="1" y="41" width="{W - 2}" height="{H - 42}" fill="url(#vig)"/>
-</g>
+<rect x="838" y="64" width="298" height="252" fill="none" stroke="{t['line']}"/>
+<text x="838" y="344" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t['muted']}">PLATE I — LIGHT, HELD STILL</text>
+<text x="1136" y="344" text-anchor="end" font-family="{MONO}" font-size="13" fill="{t['faint']}">szark.org</text>
+{grain(w, h, 0.05)}
 </svg>
-"""
-    (ASSETS / "hero.svg").write_text(svg, encoding="utf-8")
+'''
 
 
-# ---------------------------------------------------------------- cards
-def build_card(p):
-    W, H = 440, 204
-    a = p["accent"]
-    if p["icon"] == "yinyang":
-        icon = yinyang_svg(60, 64, 26, a, PANEL)
-    else:
-        rows = SPRITES[p["icon"]]
-        size = 7
-        ix = 24 + (72 - len(rows[0]) * size) / 2
-        iy = 28 + (72 - len(rows) * size) / 2
-        icon = pixels(rows, ix, iy, size, a, gap=1)
+PROJECTS = [
+    ("szark", "01", "szark.org", "Photography portfolio —", "photographs paired with poems.", "SZARK.ORG", "aperture"),
+    ("macfolio", "02", "jsz1.me", "macfolio — a macOS desktop", "in the browser, an iPhone on mobile.", "JSZ1.ME", "window"),
+    ("retro-notebook", "03", "RetroNotebook", "A notes app for macOS", "with a nostalgic twist.", "OPEN SOURCE", "notebook"),
+    ("zettel", "04", "zettel", "Markdown editor in your browser.", "Nothing to install — just write.", "ZETTEL.JSZ1.ME", "hash"),
+    ("yinyang", "05", "Yīnyáng", "Chinese learning app for iPhone,", "testable in the browser.", "YINGYANG.JSZ1.ME", "yinyang"),
+    ("contact", "06", "Contact", "For work, photographs,", "or a good conversation.", "CONTACT@SZARK.ORG", "letter"),
+]
 
-    status = p["status"]
-    st_w = len(status) * 7.6
-    st_x = W - 28
-    dot_x = st_x - st_w - 12
 
-    desc = ""
-    for i, line in enumerate(p["desc"]):
-        desc += f'<text x="28" y="{128 + i * 21}" fill="{SOFT}" font-size="14">{esc(line)}</text>'
+def motif(kind, t, cx=512, cy=86):
+    a, m = t["accent"], t["faint"]
+    if kind == "aperture":
+        return (f'<circle cx="{cx}" cy="{cy}" r="30" fill="none" stroke="{m}"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="17" fill="none" stroke="{a}"/>'
+                f'<circle cx="{cx}" cy="{cy}" r="4" fill="{a}"/>')
+    if kind == "window":
+        return (f'<rect x="{cx-34}" y="{cy-24}" width="68" height="48" rx="7" fill="none" stroke="{m}"/>'
+                f'<line x1="{cx-34}" y1="{cy-10}" x2="{cx+34}" y2="{cy-10}" stroke="{m}"/>'
+                f'<circle cx="{cx-24}" cy="{cy-17}" r="3" fill="{a}"/><circle cx="{cx-13}" cy="{cy-17}" r="3" fill="{m}"/>'
+                f'<rect x="{cx-20}" y="{cy+12}" width="40" height="5" rx="2.5" fill="{a}" opacity="0.7"/>')
+    if kind == "notebook":
+        lines = "".join(f'<line x1="{cx-26}" y1="{cy-14+i*14}" x2="{cx+26}" y2="{cy-14+i*14}" stroke="{m}"/>' for i in range(3))
+        return f'<rect x="{cx-34}" y="{cy-28}" width="68" height="56" rx="4" fill="none" stroke="{m}"/>{lines}'
+    if kind == "hash":
+        return f'<text x="{cx}" y="{cy+16}" text-anchor="middle" font-family="{SERIF}" font-size="52" fill="{a}">#</text>'
+    if kind == "yinyang":
+        return (f'<circle cx="{cx}" cy="{cy}" r="28" fill="none" stroke="{m}"/>'
+                f'<path d="M{cx} {cy-28} A28 28 0 0 1 {cx} {cy+28} A14 14 0 0 1 {cx} {cy} A14 14 0 0 0 {cx} {cy-28} Z" fill="{a}" opacity="0.75"/>'
+                f'<circle cx="{cx}" cy="{cy-14}" r="4" fill="{t["panel"]}"/><circle cx="{cx}" cy="{cy+14}" r="4" fill="{a}"/>')
+    return (f'<rect x="{cx-34}" y="{cy-22}" width="68" height="44" rx="4" fill="none" stroke="{m}"/>'
+            f'<path d="M{cx-34} {cy-22} L{cx} {cy+6} L{cx+34} {cy-22}" fill="none" stroke="{a}"/>')
 
-    chips = ""
-    cx = 28
-    for tag in p["tags"]:
-        w = len(tag) * 6.9 + 18
-        chips += (
-            f'<rect x="{cx:g}" y="165" width="{w:g}" height="22" rx="5" fill="{a}" fill-opacity=".1" '
-            f'stroke="{a}" stroke-opacity=".55"/>'
-            f'<text x="{cx + w / 2:g}" y="180" fill="{a}" font-size="11" text-anchor="middle">{esc(tag)}</text>'
-        )
-        cx += w + 8
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(p['title'])}: {esc(' '.join(p['desc']))}" font-family="{MONO}">
-<style>@keyframes b{{50%{{opacity:.25}}}}.dot{{animation:b 1.6s steps(1) infinite}}@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
-<defs>
-  <radialGradient id="g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) scale(300 220)"><stop stop-color="{a}" stop-opacity=".16"/><stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>
-  <pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".04"/></pattern>
-</defs>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="{BG}" stroke="{LINE}"/>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="url(#g)"/>
-<rect x="24" y="28" width="72" height="72" rx="10" fill="{PANEL}" stroke="{LINE}"/>
-{icon}
-<text x="112" y="58" fill="{TEXT}" font-size="22" font-weight="700">{esc(p['title'])}</text>
-<text x="112" y="80" fill="{MUTED}" font-size="12">{esc(p['sub'])}</text>
-<circle class="dot" cx="{dot_x:g}" cy="45" r="3.5" fill="{a}"/>
-<text x="{st_x}" y="49" fill="{a}" font-size="11" letter-spacing="1" text-anchor="end">{esc(status)}</text>
-<line x1="28" y1="110" x2="{W - 28}" y2="110" stroke="{LINE}" stroke-dasharray="2 4"/>
-{desc}
-{chips}
-<text x="{W - 28}" y="180" fill="{MUTED}" font-size="11" text-anchor="end">{esc(p['url_label'])}</text>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="11" fill="url(#s)" pointer-events="none"/>
+def card(t, idx, title, d1, d2, label, kind):
+    w, h = 600, 320
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+<rect width="{w}" height="{h}" fill="{t['panel']}"/>
+<rect x="14" y="14" width="{w-28}" height="{h-28}" fill="none" stroke="{t['line']}"/>
+<text x="44" y="66" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['faint']}">{idx}</text>
+{motif(kind, t)}
+<text x="44" y="152" font-family="{SERIF}" font-size="44" fill="{t['ink']}">{title}</text>
+<text x="44" y="196" font-family="{SANS}" font-size="19" fill="{t['muted']}">{d1}</text>
+<text x="44" y="224" font-family="{SANS}" font-size="19" fill="{t['muted']}">{d2}</text>
+<line x1="44" y1="262" x2="104" y2="262" stroke="{t['accent']}" stroke-width="2"/>
+<text x="44" y="290" font-family="{MONO}" font-size="13" letter-spacing="2" fill="{t['muted']}">{label}</text>
+<text x="{w-44}" y="290" text-anchor="end" font-family="{SERIF}" font-size="20" fill="{t['accent']}">→</text>
+{grain(w, h, 0.04)}
 </svg>
-"""
-    (ASSETS / f"card-{p['key']}.svg").write_text(svg, encoding="utf-8")
+'''
 
 
 def main():
-    build_hero()
-    for p in json.loads((ROOT / "tools" / "projects.json").read_text(encoding="utf-8")):
-        build_card(p)
-    print("assets written to", ASSETS)
+    os.makedirs(ROOT, exist_ok=True)
+    for name, t in THEMES.items():
+        with open(os.path.join(ROOT, f"hero-{name}.svg"), "w") as f:
+            f.write(hero(t))
+        for key, idx, title, d1, d2, label, kind in PROJECTS:
+            with open(os.path.join(ROOT, f"card-{key}-{name}.svg"), "w") as f:
+                f.write(card(t, idx, title, d1, d2, label, kind))
+    print("wrote", len(os.listdir(ROOT)), "assets")
 
 
 if __name__ == "__main__":

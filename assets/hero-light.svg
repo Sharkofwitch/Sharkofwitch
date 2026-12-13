@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="Jakob Szarkowicz">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#e8dcc3"/><stop offset="1" stop-color="#c9b48a"/>
+</linearGradient>
+<clipPath id="plate"><rect x="838" y="64" width="298" height="252"/></clipPath>
+</defs>
+<rect width="1200" height="440" fill="#f7f3ec"/>
+<rect x="24" y="24" width="1152" height="392" fill="none" stroke="#d8cfbe"/>
+<text x="72" y="96" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" letter-spacing="4" fill="#6f675a">GITHUB · SHARKOFWITCH</text>
+<line x1="72" y1="118" x2="132" y2="118" stroke="#a97b2f" stroke-width="2"/>
+<text x="70" y="196" font-family="Georgia, 'Times New Roman', serif" font-size="76" fill="#1b1813">Jakob Szarkowicz</text>
+<text x="72" y="248" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="27" fill="#6f675a">Computer science, photographs &amp; poems.</text>
+<text x="72" y="322" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" letter-spacing="2.5" fill="#1b1813">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
+<text x="72" y="350" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="15" letter-spacing="2.5" fill="#6f675a">WORKING STUDENT · dSPACE</text>
+<g clip-path="url(#plate)">
+<rect x="838" y="64" width="298" height="252" fill="url(#sky)"/>
+<circle cx="1052" cy="128" r="26" fill="#a97b2f" opacity="0.85"/>
+<path d="M838 252 L946 176 L1022 228 L1084 192 L1136 232 L1136 316 L838 316 Z" fill="#8a7a5c" opacity="0.55"/>
+<path d="M838 282 L930 224 L1010 268 L1076 238 L1136 272 L1136 316 L838 316 Z" fill="#8a7a5c" opacity="0.8"/>
+</g>
+<rect x="838" y="64" width="298" height="252" fill="none" stroke="#d8cfbe"/>
+<text x="838" y="344" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" letter-spacing="2" fill="#6f675a">PLATE I — LIGHT, HELD STILL</text>
+<text x="1136" y="344" text-anchor="end" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#a79c8b">szark.org</text>
+<filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1200" height="440" filter="url(#g)" opacity="0.05"/>
+</svg>

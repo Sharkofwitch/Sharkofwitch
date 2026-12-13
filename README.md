@@ -1,70 +1,68 @@
 <!--
-  Profile README. Banner and project cards are generated SVGs:
-  edit tools/projects.json, then run `python3 tools/build_assets.py`.
+  Profile README. Hero and project plates are generated SVGs (light + dark):
+  edit tools/build_assets.py, then run `python3 tools/build_assets.py`.
 -->
 
-<div align="center">
-
-<img src="./assets/hero.svg" alt="Terminal banner: Szark's Retro Hub. Computer Science student and working student focusing on web development, data security and macOS apps." width="100%" />
-
-<p>
-  <a href="https://www.szark.org/"><img alt="Portfolio: szark.org" src="https://img.shields.io/badge/portfolio-szark.org-F7C873?style=flat-square&labelColor=0B0E14" /></a>
-  <a href="https://jsz1.me"><img alt="macfolio: jsz1.me" src="https://img.shields.io/badge/macfolio-jsz1.me-BB9AF7?style=flat-square&labelColor=0B0E14" /></a>
-  <a href="https://www.linkedin.com/in/szark/"><img alt="LinkedIn: szark" src="https://img.shields.io/badge/linkedin-szark-7DCFFF?style=flat-square&labelColor=0B0E14" /></a>
-  <a href="mailto:contact@szark.org?subject=Github%20Request"><img alt="Mail: contact@szark.org" src="https://img.shields.io/badge/mail-contact%40szark.org-9ECE6A?style=flat-square&labelColor=0B0E14" /></a>
-</p>
-
-</div>
-
-<br />
-
-## `> whoami`
-
-Computer Science student at **UPB** and working student at **dSPACE**. I build for the web, care about **data security**, and make small macOS apps with character. Retro interfaces are my weak spot; I'm still serious about shipping things that work. Sometimes I just code for the vibe.
-
-- 🔐 **Web development & data security**: things that work _and_ hold up
-- 🍎 **Apps**: [Retro Notebook](https://github.com/Sharkofwitch/retro-notebook) for macOS, [Yinyang](https://yingyang.jsz1.me), a Chinese learning app for iPhone
-- ✍️ **Web tools**: [zettel](https://zettel.jsz1.me), a Markdown editor in the browser
-- 📷 **Photography**: see the [portfolio](https://www.szark.org/)
-
-<br />
-
-## `> ls ~/projects`
-
-<p align="center">
-  <a href="https://www.szark.org/"><img src="./assets/card-portfolio.svg" alt="portfolio: photography showcase with a retro soul" width="49%" /></a>
-  <a href="https://github.com/Sharkofwitch/retro-notebook"><img src="./assets/card-retro-notebook.svg" alt="retro-notebook: a macOS notes app with a nostalgic twist" width="49%" /></a>
-  <a href="https://zettel.jsz1.me"><img src="./assets/card-zet-tel.svg" alt="zettel: Markdown editor in your browser" width="49%" /></a>
-  <a href="https://yingyang.jsz1.me"><img src="./assets/card-yinyang.svg" alt="yinyang: Chinese learning app for iPhone, testable in the browser" width="49%" /></a>
-</p>
-
-<p align="center">
-  <sub>Cards are clickable. Source: <a href="https://github.com/Sharkofwitch/portfolio">portfolio</a> · <a href="https://github.com/Sharkofwitch/retro-notebook">retro-notebook</a> · <a href="https://github.com/Sharkofwitch/zet-tel">zettel</a> · yinyang's source is private.</sub>
-</p>
-
-<br />
-
-## `> stack`
-
-<p>
-  <img src="https://skillicons.dev/icons?i=react,ts,nodejs,python,apple,git&theme=dark" alt="React, TypeScript, Node.js, Python, macOS, Git" />
-</p>
-
-`Web Dev` · `Data Security` · `macOS & iOS Apps` · `Retro Design`
-
-<br />
-
-## `> contributions`
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Sharkofwitch/Sharkofwitch/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Sharkofwitch/Sharkofwitch/output/github-snake.svg" />
-  <img alt="Contribution graph, eaten by a snake" src="https://raw.githubusercontent.com/Sharkofwitch/Sharkofwitch/output/github-snake.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img src="./assets/hero-light.svg" alt="Jakob Szarkowicz — Computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE." width="100%" />
 </picture>
 
+<p align="center">
+  <sub>
+    <a href="https://www.szark.org/">SZARK.ORG</a>
+    &nbsp;·&nbsp;
+    <a href="https://jsz1.me">JSZ1.ME</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/szark/">LINKEDIN</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:contact@szark.org?subject=Github%20Request">CONTACT@SZARK.ORG</a>
+  </sub>
+</p>
+
 <br />
 
-## `> contact`
+Computer Science student at **Universität Paderborn** and working student at
+**dSPACE**. I build for the web, care about **data security**, and make small
+macOS apps with character. Retro interfaces are my weak spot; I'm still serious
+about shipping things that work. Sometimes I just code for the vibe.
+
+<br />
+
+#### `SELECTED WORK`
+
+<p align="center">
+  <a href="https://www.szark.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-szark-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-szark-light.svg" /><img src="./assets/card-szark-light.svg" alt="szark.org — photography portfolio, photographs paired with poems" width="49%" /></picture></a>
+  <a href="https://jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-macfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-macfolio-light.svg" /><img src="./assets/card-macfolio-light.svg" alt="jsz1.me — macfolio, a macOS desktop in the browser and an iPhone on mobile" width="49%" /></picture></a>
+  <a href="https://github.com/Sharkofwitch/RetroNotebook"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-retro-notebook-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-retro-notebook-light.svg" /><img src="./assets/card-retro-notebook-light.svg" alt="RetroNotebook — a notes app for macOS with a nostalgic twist" width="49%" /></picture></a>
+  <a href="https://zettel.jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-zettel-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-zettel-light.svg" /><img src="./assets/card-zettel-light.svg" alt="zettel — Markdown editor in your browser" width="49%" /></picture></a>
+  <a href="https://yingyang.jsz1.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-yinyang-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-yinyang-light.svg" /><img src="./assets/card-yinyang-light.svg" alt="Yīnyáng — Chinese learning app for iPhone, testable in the browser" width="49%" /></picture></a>
+  <a href="mailto:contact@szark.org?subject=Github%20Request"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-contact-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-contact-light.svg" /><img src="./assets/card-contact-light.svg" alt="Contact — contact@szark.org" width="49%" /></picture></a>
+</p>
+
+<p align="center">
+  <sub>Source: <a href="https://github.com/Sharkofwitch/portfolio">portfolio</a> · <a href="https://github.com/Sharkofwitch/MacFolio">macfolio</a> · <a href="https://github.com/Sharkofwitch/RetroNotebook">RetroNotebook</a> · <a href="https://github.com/Sharkofwitch/zet-tel">zettel</a> · Yīnyáng's source is private.</sub>
+</p>
+
+<br />
+
+#### `STACK`
+
+`React` · `TypeScript` · `Node.js` · `Python` · `macOS` · `Git`
+
+<sub>Web development · Data security · macOS &amp; iOS apps · Retro design</sub>
+
+<br />
+
+#### `PHOTOGRAPHY`
+
+Photographs paired with poems live at **[szark.org](https://www.szark.org/)** —
+the quiet counterpart to everything above.
+
+<br />
+
+#### `CONTACT`
 
 - Mail: [contact@szark.org](mailto:contact@szark.org?subject=Github%20Request)
 - LinkedIn: [in/szark](https://www.linkedin.com/in/szark/)
@@ -72,4 +70,4 @@ Computer Science student at **UPB** and working student at **dSPACE**. I build f
 
 <br />
 
-<p align="center"><sub><code>$ echo "Keep it retro, keep it sharp."</code></sub></p>
+<p align="center"><sub><i>Keep it retro, keep it sharp.</i></sub></p>
