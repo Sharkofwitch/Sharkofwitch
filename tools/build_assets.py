@@ -374,12 +374,13 @@ def footer(t):
 # ---------------------------------------------------------------- captions
 def caption(t, left, right, w):
     h = 44
+    fs, ls = (15, 2.5) if w >= 500 else (12.5, 1.2)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{left} {right}">
 <style>.fade{{animation:fadein 1.2s ease .4s backwards}}@keyframes fadein{{from{{opacity:0}}to{{opacity:1}}}}</style>
 <rect width="{w}" height="{h}" fill="{t['bg']}"/>
 <line x1="0" y1="6" x2="{w}" y2="6" stroke="{t['accent']}" stroke-width="2"/>
-<text class="fade" x="2" y="32" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['muted']}">{left}</text>
-<text class="fade" x="{w-2}" y="32" text-anchor="end" font-family="{MONO}" font-size="15" letter-spacing="2.5" fill="{t['faint']}">{right}</text>
+<text class="fade" x="2" y="32" font-family="{MONO}" font-size="{fs}" letter-spacing="{ls}" fill="{t['muted']}">{left}</text>
+<text class="fade" x="{w-2}" y="32" text-anchor="end" font-family="{MONO}" font-size="{fs}" letter-spacing="{ls}" fill="{t['faint']}">{right}</text>
 </svg>
 '''
 
@@ -475,13 +476,13 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-text-{name}.svg": hero(t, name),
+            f"hero-plate-{name}.svg": hero(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
             f"footer-v2-{name}.svg": footer(t),
-            f"caption-hero-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
-            f"caption-portrait-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "JAKOB", 340),
+            f"caption-hero-v2-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
+            f"caption-portrait-v2-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "EST. 2006", 340),
             f"chess-{name}.svg": chess(t, name),
         }
         for key, idx, title, sub in SECTIONS:
