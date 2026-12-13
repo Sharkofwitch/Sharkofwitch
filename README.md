@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v5-dark.svg"><img src="assets/hero-v5-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-text-dark.svg"><img src="assets/hero-text-light.svg" width="71%" alt="Jakob Szarkowicz — computer science, photographs & poems. B.Sc. Informatik, Universität Paderborn; working student at dSPACE; photographer and poet; chess Arena International Master."></picture> <img src="assets/portrait.jpg" width="27%" alt="Jakob Szarkowicz"></p>
 
 <!--
   Profile README. All artwork is generated, animated SVG (light + dark):

@@ -6,8 +6,9 @@ when GitHub serves the file as an <img> (camo). No external services except
 the stats cards referenced directly in README.md.
 
 Design: szark.org gallery plate (off-white, serif, mono labels) meets
-macfolio's calm dark, with a brass accent. Portrait is embedded as a
-base64 data URI (tools/portrait.b64.txt, 420x560 JPEG, ~30 KB).
+macfolio's calm dark, with a brass accent. The hero is a text plate; the
+portrait sits beside it as a real assets/portrait.jpg <img> in README.md
+(embedded base64 photos do not render in iPhone WebKit).
 
 Run: python3 tools/build_assets.py
 """
@@ -15,7 +16,6 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "assets")
-PORTRAIT_B64 = open(os.path.join(HERE, "portrait.b64.txt")).read().strip()
 
 THEMES = {
     "light": dict(bg="#f7f3ec", panel="#fbf8f1", ink="#1b1813", muted="#6f675a",
@@ -55,39 +55,43 @@ PARTICLE_CSS = """
 
 # ---------------------------------------------------------------- hero
 def hero(t, theme):
-    w, h = 1200, 540
+    # Text plate only: the portrait sits beside it as a real <img> in the
+    # README (embedded base64 photos do not render in iPhone WebKit).
+    # 900x425 at 71% width matches portrait.jpg (640x794) at 27% height.
+    w, h = 900, 425
     roles = ["Computer Science Student", "Working Student @ dSPACE",
               "Photographer &amp; Poet", "Chess · Arena International Master"]
     role_texts = ""
     for i, r in enumerate(roles):
-        role_texts += (f'<text class="role" x="118" y="402" font-family="{MONO}" '
-                       f'font-size="21" letter-spacing="1" fill="{t["ink"]}" '
+        role_texts += (f'<text class="role" x="92" y="296" font-family="{MONO}" '
+                       f'font-size="20" letter-spacing="1" fill="{t["ink"]}" '
                        f'style="animation-delay:{i*4}s">{r}<tspan class="cursor" fill="{t["accent"]}">_</tspan></text>')
     name = "Jakob Szarkowicz"
     letters = "".join(
-        f'<tspan class="lt"{" dx=\"20\"" if i == 6 else ""} style="animation-delay:{0.15+i*0.045:.2f}s">{ch if ch != " " else ""}</tspan>'
+        f'<tspan class="lt"{" dx=\"16\"" if i == 6 else ""} style="animation-delay:{0.15+i*0.045:.2f}s">{ch if ch != " " else ""}</tspan>'
         for i, ch in enumerate(name))
-    pts = [(150, 470, 2.2, 7, 0), (300, 500, 1.6, 9, 2), (520, 480, 2, 8, 4),
-           (680, 505, 1.5, 10, 1), (90, 180, 1.8, 8, 3), (760, 120, 2, 9, 5),
-           (430, 90, 1.4, 7, 2.5), (620, 440, 1.7, 11, 6)]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz — computer science, photographs and poems">
+    pts = [(120, 380, 2.2, 7, 0), (300, 395, 1.6, 9, 2), (520, 385, 2, 8, 4),
+           (80, 150, 1.8, 8, 3), (430, 70, 1.4, 7, 2.5), (600, 350, 1.7, 11, 6),
+           (700, 385, 1.5, 10, 1), (840, 90, 1.8, 9, 5)]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Jakob Szarkowicz — computer science, photographs and poems">
 <style>
 .lt{{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}}
-@keyframes rise{{from{{opacity:0;transform:translateY(26px)}}to{{opacity:1;transform:translateY(0)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:translateY(0)}}}}
 .fade{{animation:fadein 1.2s ease backwards}}
 @keyframes fadein{{from{{opacity:0}}to{{opacity:1}}}}
-.frame{{stroke-dasharray:3400;stroke-dashoffset:3400;animation:draw 2.6s ease .2s forwards}}
+.frame{{stroke-dasharray:2700;stroke-dashoffset:2700;animation:draw 2.6s ease .2s forwards}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
-.arch{{stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw 2.2s ease .5s forwards}}
 .role{{opacity:0;animation:role 16s linear infinite}}
 @keyframes role{{0%{{opacity:0;transform:translateY(12px)}}3%{{opacity:1;transform:translateY(0)}}
 21%{{opacity:1;transform:translateY(0)}}25%,100%{{opacity:0;transform:translateY(-12px)}}}}
 .cursor{{animation:blink 1.05s steps(1) infinite}}
 @keyframes blink{{0%,55%{{opacity:1}}56%,100%{{opacity:0}}}}
 .leak{{animation:leak 14s ease-in-out infinite alternate}}
-@keyframes leak{{from{{transform:translate(0,0);opacity:.5}}to{{transform:translate(120px,36px);opacity:.9}}}}
-.spin-slow{{transform-origin:995px 96px;animation:spin 46s linear infinite}}
+@keyframes leak{{from{{transform:translate(0,0);opacity:.5}}to{{transform:translate(90px,28px);opacity:.9}}}}
+.spin-slow{{transform-origin:746px 118px;animation:spin 46s linear infinite}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
+.sun{{animation:sun 7s ease-in-out infinite alternate}}
+@keyframes sun{{from{{transform:translateY(6px)}}to{{transform:translateY(-10px)}}}}
 {PARTICLE_CSS}
 </style>
 <defs>
@@ -99,40 +103,43 @@ def hero(t, theme):
 <stop offset="1" stop-color="{t['accent']}">
 <animate attributeName="offset" values="0;1;0" dur="7s" repeatCount="indefinite"/></stop>
 </linearGradient>
-<linearGradient id="duo" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="{t['glow']}" stop-opacity="0"/>
-<stop offset=".72" stop-color="{t['bg']}" stop-opacity="0"/>
-<stop offset="1" stop-color="{t['bg']}" stop-opacity=".55"/>
+<linearGradient id="scenegrad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="{t['sky2']}"/><stop offset="1" stop-color="{t['sky1']}"/>
 </linearGradient>
 <radialGradient id="leakg"><stop offset="0" stop-color="{t['glow']}" stop-opacity=".65"/>
 <stop offset="1" stop-color="{t['glow']}" stop-opacity="0"/></radialGradient>
-<clipPath id="arch"><path d="M860 472 L860 226 A135 135 0 0 1 1130 226 L1130 472 Z"/></clipPath>
 <clipPath id="card"><rect width="{w}" height="{h}"/></clipPath>
+<clipPath id="scene"><rect x="664" y="58" width="180" height="238"/></clipPath>
 </defs>
 <g clip-path="url(#card)">
 <rect width="{w}" height="{h}" fill="url(#bggrad)"/>
-<ellipse class="leak" cx="240" cy="60" rx="420" ry="190" fill="url(#leakg)"/>
-<ellipse class="leak" cx="1080" cy="500" rx="380" ry="170" fill="url(#leakg)" style="animation-delay:-7s"/>
+<ellipse class="leak" cx="200" cy="40" rx="360" ry="160" fill="url(#leakg)"/>
+<ellipse class="leak" cx="820" cy="400" rx="320" ry="140" fill="url(#leakg)" style="animation-delay:-7s"/>
 {particles(t, pts)}
-<rect class="frame" x="26" y="26" width="{w-52}" height="{h-52}" fill="none" stroke="{t['line']}" stroke-width="1.5"/>
-<text class="fade" x="72" y="104" font-family="{MONO}" font-size="15" letter-spacing="5" fill="{t['muted']}" style="animation-delay:.1s">GITHUB · SHARKOFWITCH · EST. PADERBORN</text>
-<rect class="fade" x="72" y="124" width="120" height="3" fill="url(#accentgrad)" style="animation-delay:.35s"/>
-<text x="68" y="228" font-family="{SERIF}" font-size="82" fill="{t['ink']}">{letters}</text>
-<text class="fade" x="72" y="290" font-family="{SERIF}" font-style="italic" font-size="30" fill="{t['muted']}" style="animation-delay:1s">Computer science, photographs &amp; poems.</text>
-<text class="fade" x="72" y="402" font-family="{MONO}" font-size="21" fill="{t['accent']}" style="animation-delay:1.2s">&gt;</text>
+<rect class="frame" x="20" y="20" width="{w-40}" height="{h-40}" fill="none" stroke="{t['line']}" stroke-width="1.5"/>
+<text class="fade" x="56" y="72" font-family="{MONO}" font-size="14" letter-spacing="4.5" fill="{t['muted']}" style="animation-delay:.1s">GITHUB · SHARKOFWITCH</text>
+<rect class="fade" x="56" y="90" width="110" height="3" fill="url(#accentgrad)" style="animation-delay:.35s"/>
+<text x="52" y="172" font-family="{SERIF}" font-size="63" fill="{t['ink']}">{letters}</text>
+<text class="fade" x="56" y="222" font-family="{SERIF}" font-style="italic" font-size="27" fill="{t['muted']}" style="animation-delay:1s">Computer science, photographs &amp; poems.</text>
+<text class="fade" x="56" y="296" font-family="{MONO}" font-size="20" fill="{t['accent']}" style="animation-delay:1.2s">&gt;</text>
 {role_texts}
-<text class="fade" x="72" y="470" font-family="{MONO}" font-size="14" letter-spacing="2.5" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
-<g clip-path="url(#arch)">
-<image href="data:image/jpeg;base64,{PORTRAIT_B64}" xlink:href="data:image/jpeg;base64,{PORTRAIT_B64}" x="848" y="78" width="294" height="392" preserveAspectRatio="xMidYMid slice"/>
-<rect x="860" y="91" width="270" height="381" fill="url(#duo)"/>
+<line class="fade" x1="56" y1="330" x2="620" y2="330" stroke="{t['line']}" style="animation-delay:1.3s"/>
+<text class="fade" x="56" y="362" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.4s">B.SC. INFORMATIK · UNIVERSITÄT PADERBORN</text>
+<text class="fade" x="56" y="388" font-family="{MONO}" font-size="13.5" letter-spacing="2" fill="{t['muted']}" style="animation-delay:1.55s">WORKING STUDENT · DSPACE · PADERBORN</text>
+<g clip-path="url(#scene)">
+<rect x="664" y="58" width="180" height="238" fill="url(#scenegrad)"/>
+<circle class="sun" cx="788" cy="128" r="30" fill="{t['accent']}" opacity=".9"/>
+<path d="M664 296 L716 208 L762 252 L800 222 L844 258 L844 296 Z" fill="{t['hill']}"/>
+<path d="M664 296 L700 240 L744 272 L786 246 L844 282 L844 296 Z" fill="{t['ink']}" opacity=".28"/>
 </g>
-<path class="arch" d="M860 472 L860 226 A135 135 0 0 1 1130 226 L1130 472" fill="none" stroke="{t['accent']}" stroke-width="2"/>
-<g class="spin-slow" opacity=".8">
-<circle cx="995" cy="96" r="17" fill="none" stroke="{t['accent']}" stroke-dasharray="4 6"/>
+<rect x="664" y="58" width="180" height="238" fill="none" stroke="{t['accent']}" stroke-width="1.5"/>
+<g class="spin-slow" opacity=".85">
+<circle cx="746" cy="118" r="16" fill="none" stroke="{t['accent']}" stroke-dasharray="4 6"/>
 </g>
-<circle cx="995" cy="96" r="4" fill="{t['accent']}"/>
-<text class="fade" x="860" y="502" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{t['muted']}" style="animation-delay:1.6s">PLATE I — PORTRAIT</text>
-<text class="fade" x="1130" y="502" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t['faint']}" style="animation-delay:1.6s">szark.org</text>
+<circle cx="746" cy="118" r="3.5" fill="{t['accent']}"/>
+<text class="fade" x="664" y="326" font-family="{MONO}" font-size="11" letter-spacing="1.5" fill="{t['muted']}" style="animation-delay:1.6s">PLATE I — LIGHT</text>
+<text class="fade" x="844" y="326" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t['faint']}" style="animation-delay:1.6s">szark.org</text>
+<text class="fade" x="664" y="388" font-family="{SERIF}" font-style="italic" font-size="16" fill="{t['muted']}" style="animation-delay:1.7s">held still →</text>
 {grain(w, h, 0.05)}
 </g>
 </svg>
@@ -370,7 +377,7 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-v5-{name}.svg": hero(t, name),
+            f"hero-text-{name}.svg": hero(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
