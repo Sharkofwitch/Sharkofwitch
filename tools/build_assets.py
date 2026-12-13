@@ -347,39 +347,10 @@ def filmstrip(t, theme):
 '''
 
 
-
-# ---------------------------------------------------------------- roles strip
-def roles(t):
-    # SMIL opacity cycle (robust in iPhone WebKit); escape & as &amp; --
-    # a raw & makes the SVG invalid XML and WebKit shows a broken image.
-    # keyTimes MUST end at 1, otherwise the animation is invalid and the
-    # base opacity wins (roles-v2 bug: keyTimes ended at 0.25, text invisible).
-    # All roles share one 16s timeline, crossfading every 4s; the first role
-    # is visible by default (opacity=1) so static renderers show text too.
-    labels = ["Computer Science Student", "Working Student @ dSPACE",
-              "Photographer &amp; Poet", "Chess \u00b7 Arena International Master"]
-    windows = [
-        ("1", "1;1;0;0;1", "0;0.23;0.25;0.98;1"),
-        ("0", "0;0;1;1;0;0", "0;0.23;0.25;0.48;0.5;1"),
-        ("0", "0;0;1;1;0;0", "0;0.48;0.5;0.73;0.75;1"),
-        ("0", "0;0;1;1;0", "0;0.73;0.75;0.98;1"),
-    ]
-    texts = ""
-    for label, (base, values, key_times) in zip(labels, windows):
-        texts += (f'<text x="600" y="38" text-anchor="middle" font-family="{MONO}" '
-                  f'font-size="24" letter-spacing="2" fill="{t["ink"]}" opacity="{base}">{label}'
-                  f'<animate attributeName="opacity" values="{values}" '
-                  f'keyTimes="{key_times}" dur="16s" begin="0s" '
-                  f'repeatCount="indefinite"/></text>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="56" viewBox="0 0 1200 56" role="img" aria-label="Computer Science Student, Working Student at dSPACE, Photographer and Poet, Chess Arena International Master">
-<rect width="1200" height="56" fill="{t["bg"]}"/>
-<text x="180" y="38" font-family="{MONO}" font-size="24" fill="{t["accent"]}">&gt;</text>{texts}<rect x="1010" y="20" width="12" height="24" fill="{t["accent"]}"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="1s" repeatCount="indefinite"/></rect></svg>
-'''
-
 # ---------------------------------------------------------------- footer
 def footer(t):
-    w, h = 1200, 150
-    pts = [(200, 118, 2, 8, 0), (520, 130, 1.6, 10, 3), (860, 118, 2, 9, 5), (1050, 96, 1.5, 7, 2)]
+    w, h = 1200, 190
+    pts = [(200, 150, 2, 8, 0), (520, 165, 1.6, 10, 3), (860, 150, 2, 9, 5), (1050, 120, 1.5, 7, 2)]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Keep it retro, keep it sharp.">
 <style>
 .gradline{{animation:slide 5s linear infinite}}
@@ -394,7 +365,8 @@ def footer(t):
 <rect width="{w}" height="{h}" fill="{t['bg']}"/>
 <rect class="gradline" x="0" y="18" width="{w+240}" height="3" fill="url(#fl)"/>
 {particles(t, pts)}
-<text class="fade" x="600" y="96" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="40" fill="{t['ink']}">Keep it retro, keep it sharp.</text>
+<text class="fade" x="600" y="104" text-anchor="middle" font-family="{SERIF}" font-style="italic" font-size="40" fill="{t['ink']}">Keep it retro, keep it sharp.</text>
+<text class="fade" x="600" y="150" text-anchor="middle" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{t['muted']}" style="animation-delay:.7s">CONTACT@SZARK.ORG · SZARK.ORG · JSZ1.ME · LINKEDIN</text>
 </svg>
 '''
 
@@ -487,7 +459,7 @@ def chess(t, theme):
 <path class="tour" d="{path}" fill="none" stroke="{t['accent']}" stroke-width="2.5" opacity=".85"/>
 <circle r="6" fill="{t['accent']}"><animateMotion dur="14s" repeatCount="indefinite" path="{path}"/></circle>
 {glyphs}
-<text class="fade" x="470" y="96" font-family="{MONO}" font-size="14" letter-spacing="4" fill="{t['muted']}">AWAY FROM THE SCREEN</text>
+<text class="fade" x="470" y="104" font-family="{MONO}" font-size="14" letter-spacing="4" fill="{t['muted']}">AWAY FROM THE SCREEN</text>
 <text class="fade" x="466" y="172" font-family="{SERIF}" font-size="58" fill="{t['ink']}" style="animation-delay:.2s">Chess, seriously.</text>
 <text class="fade" x="470" y="224" font-family="{SERIF}" font-style="italic" font-size="25" fill="{t['muted']}" style="animation-delay:.4s">FIDE Arena International Master \u2014</text>
 <text class="fade" x="470" y="260" font-family="{SERIF}" font-style="italic" font-size="25" fill="{t['muted']}" style="animation-delay:.55s">calculation as a quiet sport.</text>
@@ -508,8 +480,7 @@ def main():
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"filmstrip-{name}.svg": filmstrip(t, name),
-            f"footer-v3-{name}.svg": footer(t),
-            f"roles-v3-{name}.svg": roles(t),
+            f"footer-v2-{name}.svg": footer(t),
             f"caption-hero-v2-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
             f"caption-portrait-v2-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "EST. 2006", 340),
             f"chess-{name}.svg": chess(t, name),
