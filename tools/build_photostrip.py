@@ -4,8 +4,7 @@
 Six szark.org photos as frames in a black film strip; sprocket holes top
 and bottom scroll with the frames in a seamless horizontal loop.
 Downloads the 384x580 cover-cropped frames via weserv (same URLs the
-README used before), composes with PIL, writes upload/photostrip.gif
-and upload/photostrip.webp (parent uploads the smaller one).
+README used before), composes with PIL, writes upload/photostrip-v2.webp.
 
 Run: python3 tools/build_photostrip.py
 """
@@ -55,8 +54,13 @@ def main():
         off = round(i * loop_w / N_FRAMES)
         img = Image.new("RGB", (W, H), STRIP_BG)
         d = ImageDraw.Draw(img)
-        # photos (duplicated sequence for seamless wrap)
-        for k in range(-1, 8):
+        # Photos: tile the duplicated sequence far enough that the right
+        # edge stays covered at every offset. off runs to loop_w (1152),
+        # so k must reach (W + loop_w) / PERIOD ~= 12.3; the old range
+        # ending at 7 left a growing blank black segment on the right
+        # before the loop reset. x is taken modulo the sequence width
+        # implicitly: frame k % 6 at k*PERIOD - off repeats every loop_w.
+        for k in range(-1, len(frames_src) + W // PERIOD + 3):
             x = k * PERIOD - off + GAP // 2
             if x + FRAME_W < 0 or x > W:
                 continue
@@ -72,16 +76,10 @@ def main():
         out.append(img)
 
     os.makedirs(UPLOAD, exist_ok=True)
-    gif = os.path.join(UPLOAD, "photostrip.gif")
-    pal = [f.quantize(colors=128, method=Image.MEDIANCUT,
-                      dither=Image.FLOYDSTEINBERG) for f in out]
-    pal[0].save(gif, save_all=True, append_images=pal[1:],
-                duration=DURATION_MS, loop=0, optimize=True)
-    webp = os.path.join(UPLOAD, "photostrip.webp")
+    webp = os.path.join(UPLOAD, "photostrip-v2.webp")
     out[0].save(webp, save_all=True, append_images=out[1:],
-                duration=DURATION_MS, loop=0, quality=60, method=6)
-    for p in (gif, webp):
-        print(p, os.path.getsize(p) // 1024, "KB")
+                duration=DURATION_MS, loop=0, quality=50, method=6)
+    print(webp, os.path.getsize(webp) // 1024, "KB")
 
 
 if __name__ == "__main__":

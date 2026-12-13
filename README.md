@@ -1,9 +1,9 @@
-<table cellspacing="0" cellpadding="0"><tr><td width="68%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-anim-dark.svg"><img src="assets/hero-anim-light.svg" width="100%" alt="Jakob Szarkowicz — computer science, photographs &amp; poems. Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master. B.Sc. Informatik, Universität Paderborn. Plate I — the work and the author."></picture></td><td width="32%" valign="top"><a href="https://www.szark.org/"><img src="assets/portrait.jpg" width="100%" alt="Jakob Szarkowicz"></a></td></tr></table>
+<table cellspacing="0" cellpadding="0"><tr><td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-anim-v2-dark.svg"><img src="assets/hero-anim-v2-light.svg" width="68%" align="top" alt="Jakob Szarkowicz — computer science, photographs &amp; poems. Computer Science Student · Working Student at dSPACE · Photographer and Poet · Chess Arena International Master. B.Sc. Informatik, Universität Paderborn. Plate I — the work and the author."></picture><a href="https://www.szark.org/"><img src="assets/portrait.jpg" width="32%" align="top" alt="Jakob Szarkowicz"></a></td></tr></table>
 
 <!--
   Profile README. Hero: animated SVG plate (roles cycle inside it,
-  assets/hero-anim-{light,dark}.svg) beside the real portrait.jpg in one
-  table field. Photostrip: one animated element (assets/photostrip.webp,
+  assets/hero-anim-v2-{light,dark}.svg) beside the real portrait.jpg in one
+  table field. Photostrip: one animated element (assets/photostrip-v2.webp,
   tools/build_photostrip.py). Other artwork: generated animated SVG
   (light + dark) via tools/build_assets.py.
 -->
@@ -64,7 +64,7 @@ Photographs paired with poems live at **[szark.org](https://www.szark.org/)** �
 shot on a Leica T and a Yashica film camera, the quiet counterpart to
 everything above.
 
-<p align="center"><a href="https://www.szark.org/gallery"><img src="assets/photostrip.webp" width="100%" alt="Photostrip — six photographs from szark.org: Between the Lights (Taipei, 2026), Standing Still While the Light Moves On (Paderborn, 2026), Where the Grass Glows and Time Slows (Paderborn, 2025), Effigy at the Edge of Day (Olsztyn, 2025), Captain of the Sidewalk (Palma, 2025), Midday Pause (Palma, 2025)"></a></p>
+<p align="center"><a href="https://www.szark.org/gallery"><img src="assets/photostrip-v2.webp" width="100%" alt="Photostrip — six photographs from szark.org: Between the Lights (Taipei, 2026), Standing Still While the Light Moves On (Paderborn, 2026), Where the Grass Glows and Time Slows (Paderborn, 2025), Effigy at the Edge of Day (Olsztyn, 2025), Captain of the Sidewalk (Palma, 2025), Midday Pause (Palma, 2025)"></a></p>
 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/chess-dark.svg"><img src="assets/chess-light.svg" width="100%" alt="Chess — FIDE Arena International Master; the dotted line is a knight's tour"></picture>

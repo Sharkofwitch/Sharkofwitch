@@ -142,10 +142,14 @@ def hero(t, theme):
 # ---------------------------------------------------------------- hero (animated, roles integrated)
 def hero_anim(t, theme):
     # Left plate of the hero field; portrait.jpg sits right of it in README
-    # (68% / 32%). viewBox 816x476 matches portrait aspect (640x794) so both
-    # sides render at identical height. Roles cycle INSIDE the plate (SMIL,
-    # keyTimes end at 1); no separate roles strip below the hero.
-    w, h = 816, 476
+    # at 68% / 32% inside ONE table cell. Two cells broke the alignment:
+    # GitHub cell padding shrinks the narrower portrait column
+    # proportionally more, leaving its bottom ~15px above the plate and a
+    # dark gutter between. In one cell both widths share the same content
+    # box, and 815x476 gives 0.68/(815/476) == 0.32/(640/794), so bottoms
+    # are flush at any width. Roles cycle INSIDE the plate (SMIL, keyTimes
+    # end at 1); no separate roles strip below the hero.
+    w, h = 815, 476
     roles = ["Computer Science Student", "Working Student @ dSPACE",
              "Photographer &amp; Poet", "Chess &#183; Arena International Master"]
     role_texts = ""
@@ -685,7 +689,7 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-anim-{name}.svg": hero_anim(t, name),
+            f"hero-anim-v2-{name}.svg": hero_anim(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
             f"footer-v2-{name}.svg": footer(t),
