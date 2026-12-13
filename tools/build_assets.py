@@ -387,34 +387,146 @@ def caption(t, left, right, w):
 
 # ---------------------------------------------------------------- headers
 SECTIONS = [
-    ("work", "01", "Selected Work", "SIX PLATES \u00b7 WEB, MAC, BROWSER"),
-    ("stack", "02", "Stack", "TOOLS OF THE TRADE"),
-    ("live", "03", "GitHub, Live", "NUMBERS, UPDATED BY THEMSELVES"),
-    ("photo", "04", "Photography &amp; Chess", "LIGHT, HELD STILL \u00b7 64 SQUARES"),
-    ("contact", "05", "Contact", "SAY HELLO"),
+    ("work", "01", "Selected Work", "SIX PLATES \u00b7 WEB, MAC, BROWSER", "aperture"),
+    ("stack", "02", "Stack", "TOOLS OF THE TRADE", "layers"),
+    ("live", "03", "GitHub, Live", "NUMBERS, UPDATED BY THEMSELVES", "pulse"),
+    ("photo", "04", "Photography &amp; Chess", "LIGHT, HELD STILL \u00b7 64 SQUARES", "knight"),
 ]
 
 
-def header(t, idx, title, sub):
+def header_motif(kind, t, cx=1128, cy=52):
+    a, m = t["accent"], t["faint"]
+    if kind == "aperture":
+        import math
+        blades = "".join(
+            f'<line x1="{cx}" y1="{cy}" x2="{cx+26*math.cos(i*1.047):.0f}" '
+            f'y2="{cy+26*math.sin(i*1.047):.0f}" stroke="{m}"/>'
+            for i in range(6))
+        return (f'<g class="hm-spin"><circle cx="{cx}" cy="{cy}" r="26" fill="none" stroke="{m}"/>'
+                f'{blades}<circle cx="{cx}" cy="{cy}" r="13" fill="none" stroke="{a}"/></g>'
+                f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{a}"/>')
+    if kind == "layers":
+        return "".join(
+            f'<rect class="hm-layer" x="{cx-30+i*7}" y="{cy-24+i*15}" width="60" height="11" rx="5.5" '
+            f'fill="none" stroke="{a if i==1 else m}" style="animation-delay:{i*0.45}s"/>' for i in range(3))
+    if kind == "pulse":
+        path = (f"M{cx-38} {cy} L{cx-16} {cy} L{cx-8} {cy-18} "
+                f"L{cx+4} {cy+16} L{cx+12} {cy} L{cx+38} {cy}")
+        return (f'<path class="hm-pulse" d="{path}" fill="none" stroke="{a}" stroke-width="2.5"/>'
+                f'<circle r="4" fill="{a}"><animateMotion dur="3.2s" repeatCount="indefinite" '
+                f'path="{path}"/></circle>')
+    return (f'<text class="hm-knight" x="{cx}" y="{cy+24}" text-anchor="middle" '
+            f'font-size="58" fill="{a}">&#9822;</text>')
+
+
+def header(t, idx, title, sub, kind):
     w, h = 1200, 118
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+    plain = title.replace("&amp;", "&")
+    letters = "".join(
+        f'<tspan class="lt" style="animation-delay:{0.12+i*0.04:.2f}s">'
+        f'{"&amp;" if ch == "&" else ch}</tspan>' for i, ch in enumerate(plain))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
 <style>
-.rule{{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s ease .2s forwards}}
+.lt{{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}}
+@keyframes rise{{from{{opacity:0;transform:translateY(24px)}}to{{opacity:1;transform:translateY(0)}}}}
+.rule{{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2s ease .25s forwards}}
 @keyframes draw{{to{{stroke-dashoffset:0}}}}
 .fade{{animation:fadein 1.1s ease backwards}}
 @keyframes fadein{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:translateY(0)}}}}
-.idxdot{{animation:dot 2.8s ease-in-out infinite}}
-@keyframes dot{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
+.idxdot{{animation:dot 2.8s ease-in-out infinite;transform-origin:10px 44px}}
+@keyframes dot{{0%,100%{{opacity:.35;transform:scale(1)}}50%{{opacity:1;transform:scale(1.55)}}}}
+.shine{{opacity:0;animation:shine 7s ease-in-out infinite}}
+@keyframes shine{{0%,58%{{transform:translateX(-320px) skewX(-18deg);opacity:0}}
+72%{{opacity:.55}}92%,100%{{transform:translateX(1420px) skewX(-18deg);opacity:0}}}}
+.ghostnum{{animation:ghost 8s ease-in-out infinite alternate}}
+@keyframes ghost{{from{{transform:translateY(0)}}to{{transform:translateY(-8px)}}}}
+.hm-spin{{transform-origin:1128px 52px;animation:spin 26s linear infinite}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+.hm-layer{{animation:layer 3.4s ease-in-out infinite}}
+@keyframes layer{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
+.hm-pulse{{stroke-dasharray:170;stroke-dashoffset:170;animation:pulseline 3.2s linear infinite}}
+@keyframes pulseline{{to{{stroke-dashoffset:-170}}}}
+.hm-knight{{animation:floaty 4.5s ease-in-out infinite}}
+@keyframes floaty{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-7px)}}}}
 </style>
+<defs>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="{t['glow']}" stop-opacity="0"/>
+<stop offset=".5" stop-color="{t['glow']}" stop-opacity=".4"/>
+<stop offset="1" stop-color="{t['glow']}" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="hc"><rect width="{w}" height="{h}"/></clipPath>
+</defs>
+<g clip-path="url(#hc)">
 <rect width="{w}" height="{h}" fill="{t['bg']}"/>
+<text class="ghostnum" x="1010" y="96" font-family="{SERIF}" font-style="italic" font-size="104" fill="{t['accent']}" opacity=".10">{idx}</text>
 <circle class="idxdot" cx="10" cy="44" r="5" fill="{t['accent']}"/>
 <text class="fade" x="28" y="52" font-family="{MONO}" font-size="17" letter-spacing="4" fill="{t['faint']}">{idx}</text>
-<text class="fade" x="96" y="66" font-family="{SERIF}" font-size="52" fill="{t['ink']}" style="animation-delay:.15s">{title}</text>
-<text class="fade" x="1190" y="52" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['muted']}" style="animation-delay:.35s">{sub}</text>
+<text x="96" y="66" font-family="{SERIF}" font-size="52" fill="{t['ink']}">{letters}</text>
+<text class="fade" x="1062" y="52" text-anchor="end" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{t['muted']}" style="animation-delay:.4s">{sub}</text>
+{header_motif(kind, t)}
 <line class="rule" x1="0" y1="94" x2="{w}" y2="94" stroke="{t['accent']}" stroke-width="2"/>
 <line x1="0" y1="102" x2="{w}" y2="102" stroke="{t['line']}"/>
+<rect class="shine" x="0" y="-20" width="170" height="{h+40}" fill="url(#sheen)"/>
+</g>
 </svg>
-'''
+"""
+
+
+# ---------------------------------------------------------------- roles strip
+def roles_strip(t):
+    # Attached directly under banner.jpg at same width: reads as one plate.
+    # SMIL opacity cycle; keyTimes MUST end at 1 (else browsers drop it).
+    w, h = 1200, 62
+    roles = ["Computer Science Student", "Working Student @ dSPACE",
+             "Photographer &amp; Poet", "Chess &#183; Arena International Master"]
+    texts = ""
+    for i, r in enumerate(roles):
+        if i == 0:
+            kt, vals, base = "0;0.23;0.25;1", "1;1;0;0", ' opacity="1"'
+        elif i == 3:
+            kt, vals, base = "0;0.75;0.77;0.98;1", "0;0;1;1;1", ' opacity="0"'
+        else:
+            a, b = i * 0.25, (i + 1) * 0.25
+            kt = f"0;{a:.2f};{a+0.02:.2f};{b-0.02:.2f};{b:.2f};1"
+            vals, base = "0;0;1;1;0;0", ' opacity="0"'
+        texts += (f'<text x="86" y="40" font-family="{MONO}" font-size="19" letter-spacing="1.5" '
+                  f'fill="{t["ink"]}"{base}>{r}'
+                  f'<animate attributeName="opacity" values="{vals}" keyTimes="{kt}" '
+                  f'dur="16s" repeatCount="indefinite"/></text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Computer Science Student, Working Student at dSPACE, Photographer and Poet, Chess Arena International Master">
+<style>.cursor{{animation:blink 1.05s steps(1) infinite}}
+@keyframes blink{{0%,55%{{opacity:1}}56%,100%{{opacity:0}}}}</style>
+<rect width="{w}" height="{h}" fill="{t['bg']}"/>
+<rect x="21" y="0" width="{w-42}" height="{h-14}" fill="none" stroke="{t['line']}" stroke-width="1.5"/>
+<text x="52" y="40" font-family="{MONO}" font-size="19" fill="{t['accent']}">&gt;</text>
+{texts}
+<rect class="cursor" x="640" y="22" width="11" height="22" fill="{t['accent']}"/>
+<text x="1150" y="40" text-anchor="end" font-family="{MONO}" font-size="13" letter-spacing="3" fill="{t['faint']}">ROLE &#183; ROTATING</text>
+</svg>
+"""
+
+
+# ---------------------------------------------------------------- sprocket strip
+def sprocket(t, theme):
+    # Film-strip edge: sprocket holes + frame numbers. Used above AND below
+    # the 6-photo table row so the photos read as frames in one strip.
+    w, h = 1200, 54
+    strip_bg = "#17130d" if theme == "light" else "#08090c"
+    holes = "".join(
+        f'<rect x="{i*40+8}" y="10" width="20" height="13" rx="3" fill="{t["bg"]}" opacity=".9"/>'
+        for i in range(32))
+    nums = "".join(
+        f'<text x="{100+i*200}" y="44" text-anchor="middle" font-family="{MONO}" font-size="12" '
+        f'letter-spacing="3" fill="{t["accent"]}">{i+1:02d}A &#9656;</text>' for i in range(6))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="">
+<style>.holes{{animation:roll 2.8s linear infinite}}
+@keyframes roll{{to{{transform:translateX(-40px)}}}}</style>
+<rect width="{w}" height="{h}" fill="{strip_bg}"/>
+<g class="holes">{holes}</g>
+{nums}
+</svg>
+"""
 
 
 # ---------------------------------------------------------------- chess
@@ -476,17 +588,15 @@ def main():
     os.makedirs(ROOT, exist_ok=True)
     for name, t in THEMES.items():
         files = {
-            f"hero-plate-{name}.svg": hero(t, name),
+            f"roles-strip-{name}.svg": roles_strip(t),
+            f"sprocket-{name}.svg": sprocket(t, name),
             f"divider-{name}.svg": divider(t),
             f"stack-{name}.svg": stack(t),
-            f"filmstrip-{name}.svg": filmstrip(t, name),
             f"footer-v2-{name}.svg": footer(t),
-            f"caption-hero-v2-{name}.svg": caption(t, "PLATE I \u2014 THE WORK", "EST. PADERBORN", 900),
-            f"caption-portrait-v2-{name}.svg": caption(t, "PLATE II \u2014 THE AUTHOR", "EST. 2006", 340),
             f"chess-{name}.svg": chess(t, name),
         }
-        for key, idx, title, sub in SECTIONS:
-            files[f"header-{key}-{name}.svg"] = header(t, idx, title, sub)
+        for key, idx, title, sub, kind in SECTIONS:
+            files[f"header-{key}-v2-{name}.svg"] = header(t, idx, title, sub, kind)
         for order, (key, idx, title, d1, d2, label, kind) in enumerate(PROJECTS):
             files[f"plate-{key}-{name}.svg"] = card(t, idx, title, d1, d2, label, kind, order)
         for fn, content in files.items():
