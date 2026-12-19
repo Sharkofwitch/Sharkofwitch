@@ -20,8 +20,7 @@
   </sub>
 </p>
 
-Computer Science student at **Universität Paderborn** and working student at
-**dSPACE**. I build for the web, care about **data security**, and make small
+Computer Science student at **Universität Paderborn**. I build for the web, care about **data security**, and make small
 macOS apps with character. Retro interfaces are my weak spot; I'm still serious
 about shipping things that work. Sometimes I just code for the vibe.
 
